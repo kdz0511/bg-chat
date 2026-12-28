@@ -3,7 +3,7 @@
 
 /* 새 버전을 올릴 때 여기만 고친다. */
 const RELEASE = {
-  version: '1.4.0',
+  version: '1.4.1',
   'bg-chat-windows.zip': '4.7MB',
   'bg-chat-mac.zip': '4.7MB'
 };
