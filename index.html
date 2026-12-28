@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>배경 채팅</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="스케치업에서 채팅으로 웹툰 배경 만드는 확장 프로그램">
+<meta property="og:title" content="배경 채팅">
+<meta property="og:description" content="스케치업에서 채팅으로 웹툰 배경 만드는 확장 프로그램">
+<meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
+<meta property="og:url" content="https://kdz0511.github.io/bg-chat/">
+<link rel="icon" href="icon/app.svg" type="image/svg+xml">
+<link rel="preload" href="font/Pretendard-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top" id="menu">
+  <a class="logo" href="index.html">배경 채팅</a>
+  <a class="wide-only" href="index.html#features">기능</a>
+  <a href="detail.html">상세페이지</a>
+  <a class="wide-only" href="detail.html#install">설치 방법</a>
+  <a class="wide-only" href="detail.html#faq">질문</a>
+  <a class="get" href="#get">받기</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="hero" data-s="home-hero">
+  <img class="line" src="img/home-line.webp" width="2000" height="1137" alt="" fetchpriority="high">
+  <img class="full" src="img/home-full.webp" width="2000" height="1137" alt="벚꽃이 핀 골목길. 선화 위로 마우스를 움직이면 그 부분만 색이 채워짐" fetchpriority="high">
+  <div class="hero-in">
+    <h1 data-e="home-title">스케치업에서<br>채팅으로 배경 만들기</h1>
+    <p data-e="home-sub">필요한 배경 적어서 보내면 3D로 만들어 줍니다.</p>
+    <div class="go">
+      <a class="button" href="#get" data-e="home-get">받기</a>
+      <a class="button line-button" href="detail.html" data-e="home-more">상세페이지 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="long layers" id="layers" data-s="home-layers">
+  <div class="stay">
+    <div class="say">
+      <h2 data-e="home-psd-t">PSD 레이어 분리</h2>
+      <p data-e="home-psd">선화, 색, 그림자, 햇빛이 따로 저장됩니다. 클튜나 포토샵에서 이어서 작업하면 돼요.</p>
+    </div>
+    <div class="space" id="space" role="img" aria-label="골목 그림이 색, 그림자, 햇빛, 선화 네 장으로 나뉘는 모습">
+      <div class="sheet"><img src="img/layer-color.webp" width="1200" height="682" alt=""><i>색</i></div>
+      <div class="sheet"><img src="img/layer-shadow.webp" width="1200" height="682" alt=""><i>그림자</i></div>
+      <div class="sheet"><img src="img/layer-glow.webp" width="1200" height="682" alt=""><i>햇빛</i></div>
+      <div class="sheet"><img src="img/layer-line.webp" width="1200" height="682" alt=""><i>선화</i></div>
+      <div class="sheet whole"><img src="img/layer-full.webp" width="1200" height="682" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="long weather" id="weather" data-s="home-weather">
+  <div class="stay">
+    <img src="img/bus-dawn.jpg" width="2000" height="1136" loading="lazy" alt="새벽 버스 정류장">
+    <img src="img/bus-day.jpg" width="2000" height="1136" loading="lazy" alt="낮 버스 정류장">
+    <img src="img/bus-sunset.jpg" width="2000" height="1136" loading="lazy" alt="노을 버스 정류장">
+    <img src="img/bus-night.jpg" width="2000" height="1136" loading="lazy" alt="밤 버스 정류장">
+    <img src="img/bus-rain.jpg" width="2000" height="1136" loading="lazy" alt="비 오는 날 버스 정류장">
+    <img src="img/bus-snow.jpg" width="2000" height="1136" loading="lazy" alt="눈 오는 날 버스 정류장">
+    <div class="say">
+      <h2 data-e="home-weather-t">시간대, 날씨 바꾸기</h2>
+      <p data-e="home-weather">정류장은 한 번만 만들었고 시간대랑 날씨만 바꾼 겁니다.</p>
+    </div>
+    <div class="moods" id="weather-pick" role="group" aria-label="시간대와 날씨"><button type="button">새벽</button><button type="button">낮</button><button type="button">노을</button><button type="button">밤</button><button type="button">비</button><button type="button">눈</button></div>
+  </div>
+</section>
+
+<section class="features" id="features" data-s="home-features">
+  <h2 data-e="home-features-t">다른 기능들</h2>
+  <ul>
+    <li><a href="detail.html#pin">
+      <span class="row-text"><b data-e="home-pin-t">핀 찍어서 고치기</b><span data-e="home-pin">그림에서 고칠 데를 누르고 적으면 거기만 고칩니다.</span></span>
+      <img src="img/ui-compare.png" width="668" height="1324" loading="lazy" alt="고치기 전과 고친 뒤를 비교하는 채팅창">
+    </a></li>
+    <li><a href="detail.html#plan">
+      <span class="row-text"><b data-e="home-plan-t">평면도로 방 만들기</b><span data-e="home-plan">방 크기 넣고 가구 놓으면 그대로 만들어집니다. AI는 안 씁니다.</span></span>
+      <img src="img/room.jpg" width="1600" height="869" loading="lazy" alt="평면도로 만든 교실">
+    </a></li>
+    <li><a href="detail.html#nature">
+      <span class="row-text"><b data-e="home-nature-t">자연물, 동양풍 소재</b><span data-e="home-nature">소나무, 절벽, 폭포, 누각, 구름다리까지 기본으로 들어 있어요.</span></span>
+      <img src="img/nature-b.jpg" width="1500" height="974" loading="lazy" alt="노을 진 절벽 위 누각">
+    </a></li>
+    <li><a href="detail.html#grade">
+      <span class="row-text"><b data-e="home-grade-t">보정 창</b><span data-e="home-grade">하늘, 그림자, 불빛, 선 굵기를 한 화면에서 조절합니다.</span></span>
+      <img src="img/ui-grade.png" width="1314" height="859" loading="lazy" alt="누각 그림을 보정하는 창">
+    </a></li>
+    <li><a href="detail.html#tools">
+      <span class="row-text"><b data-e="home-tools-t">AI 안 쓰는 도구 17개</b><span data-e="home-tools">카메라, 렌즈, 투시 격자, 흩뿌리기 같은 것들. 인터넷 끊겨도 됩니다.</span></span>
+      <img src="img/pocha.jpg" width="1400" height="720" loading="lazy" alt="밤 골목의 포장마차">
+    </a></li>
+  </ul>
+</section>
+
+<section class="get-it" id="get" data-s="home-get">
+  <div>
+    <h2 data-e="home-get-t">받기</h2>
+    <p data-e="home-get-p">무료입니다. 스케치업 2017 이상이어야 하고 Claude나 ChatGPT 유료 구독이 필요해요. 맥은 아직 실제 기기에서 테스트를 못 했습니다.</p>
+  </div>
+  <div class="go">
+    <a class="button" href="download/bg-chat-windows.zip" download data-get data-e="home-win">윈도우용 받기</a>
+    <a class="button line-button" href="download/bg-chat-mac.zip" download data-get data-e="home-mac">맥용 받기</a>
+    <p class="small">버전 <span data-version></span>, <span data-size="bg-chat-windows.zip"></span>. <a href="detail.html#install">설치 방법</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer data-s="home-footer">
+  <p><span data-e="home-foot-by">만든 사람 KDZ</span> <a href="https://github.com/kdz0511/bg-chat">깃허브</a></p>
+  <p class="small" data-e="home-foot-legal">AI 연결에 sketchup-mcp2(Alexander Zinin, MIT 라이선스)를 썼고 글꼴은 Pretendard(SIL OFL)입니다. SketchUp은 Trimble, Claude는 Anthropic, ChatGPT는 OpenAI, CLIP STUDIO PAINT는 CELSYS의 상표이고 이 확장은 각 회사와 관련 없습니다.</p>
+</footer>
+<p class="toast" id="get-said" role="status" hidden></p>
+<script src="common.js"></script>
+<script src="home.js"></script>
+<script src="edits.js"></script>
+</body>
+</html>

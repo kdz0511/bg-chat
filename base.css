@@ -1,0 +1,44 @@
+/* 모든 페이지가 같이 쓰는 글꼴, 색, 기본값과 위쪽 메뉴
+   크기에 붙은 --k는 글 하나, --kt는 제목 전체, --kb는 본문 전체의 배율이고 편집 화면에서 바꾼다. */
+@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("font/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("font/Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --blue: #044379; --ink: #1e2327; --pale: #e9f0f6; --soft: #535e66;
+  --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font-family: var(--font); font-weight: 500; font-size: calc(19px * var(--kb, 1)); line-height: 1.75;
+  text-align: center; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip;
+}
+:where([data-e]) { font-size: calc(1em * var(--k, 1)); }
+h1, h2, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid #f0a63c; outline-offset: 3px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; padding: 8px 14px; background: #fff; }
+
+.toast { position: fixed; left: 50%; bottom: 92px; z-index: 5; width: max-content; max-width: 92vw; transform: translateX(-50%); padding: 10px 20px; background: var(--ink); color: #fff; font-size: 16px; }
+/* 편집 화면에서 숨긴 것 */
+body:not(.editing) [data-hide] { display: none !important; }
+.toast[hidden] { display: none; }
+
+/* 위쪽 메뉴 */
+.top { position: fixed; inset: 0 0 auto; z-index: 6; display: flex; align-items: center; gap: 36px; height: 68px; padding-inline: clamp(18px, 4vw, 64px); color: #fff; font-size: 16px; line-height: 1.4; transition: background-color .25s; }
+.top.on, .top.solid { background: #0b1524; }
+.top a { color: inherit; text-decoration: none; }
+.top a:hover { color: #9cccf5; }
+.top .logo { margin-right: auto; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.top .get { padding: 9px 20px; background: #fff; color: #0b1524; font-weight: 700; }
+.top .get:hover { background: #9cccf5; color: #0b1524; }
+@media (max-width: 640px) { .top { gap: 18px; height: 58px; font-size: 15px; } .top .wide-only { display: none; } .top .logo { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

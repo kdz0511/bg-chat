@@ -1,0 +1,88 @@
+/* 첫 페이지. 글꼴, 색, 위쪽 메뉴는 base.css에 있다. */
+body { background: #0b1524; color: #fff; text-align: left; }
+h1, h2 { font-weight: 800; letter-spacing: -.035em; }
+h1 { font-size: calc(clamp(42px, 6.6vw, 104px) * var(--kt, 1) * var(--k, 1)); line-height: 1.12; }
+h2 { font-size: calc(clamp(34px, 4.6vw, 72px) * var(--kt, 1) * var(--k, 1)); line-height: 1.18; }
+section, footer { --side: clamp(18px, 4vw, 64px); padding-inline: var(--side); }
+.small { font-size: calc(.82em * var(--k, 1)); color: #a9b9ca; }
+.small a { color: inherit; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 6px 32px; background: #fff; color: #0b1524; font-weight: 700; font-size: calc(18px * var(--k, 1)); line-height: 1.2; text-decoration: none; }
+.button:hover { background: #9cccf5; }
+.line-button { background: none; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.line-button:hover { background: #fff; color: #0b1524; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* 첫 화면: 선화만 있다가 마우스가 닿은 곳만 색이 찬다 */
+.hero { position: relative; display: flex; align-items: flex-end; height: 100vh; height: 100svh; min-height: 620px; padding-bottom: clamp(34px, 7vh, 76px); overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero .line { opacity: .62; }
+.hero .full { -webkit-mask: radial-gradient(circle var(--r, 24vw) at var(--x, 68%) var(--y, 40%), #000 45%, transparent); mask: radial-gradient(circle var(--r, 24vw) at var(--x, 68%) var(--y, 40%), #000 45%, transparent); }
+.hero::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(11 21 36 / .82) 62%, #0b1524); pointer-events: none; }
+.hero-in { position: relative; z-index: 1; }
+.hero-in p { margin: 18px 0 28px; font-size: calc(clamp(18px, 1.6vw, 24px) * var(--k, 1)); }
+
+/* 스크롤하는 동안 화면이 멈춰 있는 구간 */
+.long { position: relative; height: 280vh; padding: 0; }
+.stay { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.say { position: absolute; z-index: 2; left: var(--side); right: var(--side); max-width: 560px; }
+.say p { margin-top: 14px; }
+
+/* 레이어 */
+.layers .say { top: clamp(100px, 16vh, 170px); max-width: 430px; }
+.space { position: absolute; inset: 0; perspective: 2200px; }
+.sheet { --p: 0; position: absolute; left: 66%; top: 52%; width: min(46vw, 82vh, 860px); aspect-ratio: 1200 / 682; margin: calc(min(46vw, 82vh, 860px) * -.284) 0 0 calc(min(46vw, 82vh, 860px) * -.5);
+  transform: rotateX(calc(var(--p) * 60deg)) rotateZ(calc(var(--p) * -36deg)) translateZ(calc(var(--p) * var(--z))); }
+.sheet:nth-child(1) { --z: -225px; } .sheet:nth-child(2) { --z: -75px; } .sheet:nth-child(3) { --z: 75px; } .sheet:nth-child(4) { --z: 225px; } .whole { --z: 226px; }
+.sheet img { width: 100%; height: 100%; outline: 1px solid rgb(156 204 245 / .55); }
+.sheet:nth-child(n+2):not(.whole) img { background: rgb(120 170 220 / .07); }
+.sheet i { position: absolute; right: 100%; top: 0; padding-right: 16px; white-space: nowrap; font-style: normal; font-weight: 700; font-size: 22px; opacity: var(--p); }
+
+/* 날씨 */
+.weather { height: 420vh; }
+.weather .stay > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+.weather .stay > img.on { opacity: 1; }
+.weather .stay::after { content: ""; position: absolute; inset: auto 0 0; height: 60%; background: linear-gradient(transparent, rgb(11 21 36 / .86)); pointer-events: none; }
+.weather .say { bottom: clamp(110px, 17vh, 150px); }
+.weather .moods { position: absolute; z-index: 2; left: var(--side); right: var(--side); bottom: clamp(24px, 5vh, 48px); display: flex; border-top: 1px solid rgb(255 255 255 / .4); }
+.moods button { flex: 1; min-height: 52px; margin-top: -1px; padding: 0; border: 0; border-top: 3px solid transparent; background: none; color: #d5dfe9; font-weight: 600; text-align: left; cursor: pointer; }
+.moods button:hover { color: #fff; }
+.moods button[aria-pressed="true"] { border-top-color: #fff; color: #fff; font-weight: 800; }
+
+/* 다른 기능들 */
+.features { padding-block: calc(150px * var(--pt, 1)) calc(150px * var(--pb, 1)); }
+.features ul { margin-top: 48px; list-style: none; border-top: 1px solid #3a4b60; }
+.features li { border-bottom: 1px solid #3a4b60; }
+.features li a { display: grid; grid-template-columns: 1fr minmax(0, 38%); align-items: center; gap: 40px; padding-block: 26px; color: inherit; text-decoration: none; }
+.row-text b, .row-text span { display: block; }
+.row-text b { font-weight: 700; font-size: calc(clamp(24px, 2.7vw, 40px) * var(--k, 1)); line-height: 1.3; letter-spacing: -.03em; }
+.row-text span { margin-top: 6px; color: #b6c4d3; }
+.features li img { width: 100%; height: clamp(110px, 13vw, 210px); object-fit: cover; object-position: 50% 12%; }
+.features li a:hover b { color: #9cccf5; }
+
+/* 받기 */
+.get-it { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; padding-block: calc(120px * var(--pt, 1)) calc(120px * var(--pb, 1)); background: var(--blue); }
+.get-it p { max-width: 620px; margin-top: 16px; }
+.get-it .small { flex-basis: 100%; margin-top: 4px; color: #d3e4f3; }
+.get-it .go { max-width: 420px; }
+
+footer { padding-block: 40px 56px; font-size: 16px; }
+footer a { margin-left: 12px; color: inherit; }
+footer .small { max-width: 900px; margin-top: 10px; }
+
+@media (max-width: 760px) {
+  body { font-size: calc(17px * var(--kb, 1)); }
+  .hero > img { object-position: 46% 40%; }
+  .hero .full { --r: 48vw; }
+  .sheet { left: 56%; top: 62%; width: 66vw; margin: -18.7vw 0 0 -33vw; }
+  .sheet:nth-child(1) { --z: -135px; } .sheet:nth-child(2) { --z: -45px; } .sheet:nth-child(3) { --z: 45px; } .sheet:nth-child(4) { --z: 135px; } .whole { --z: 136px; }
+  .sheet i { font-size: 16px; }
+  .moods button { font-size: 16px; }
+  .features, .get-it { padding-block: calc(90px * var(--pt, 1)) calc(90px * var(--pb, 1)); }
+  .features li a { grid-template-columns: 1fr; gap: 18px; }
+  .features li img { height: 48vw; }
+  .get-it { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .long { height: auto; }
+  .stay { position: relative; }
+}
