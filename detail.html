@@ -10,7 +10,9 @@
 <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
 <meta property="og:url" content="https://kdz0511.github.io/bg-chat/detail.html">
 <link rel="icon" href="icon/app.svg" type="image/svg+xml">
-<link rel="preload" href="font/Pretendard-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/Pretendard-ExtraBold-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/Pretendard-Medium-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -27,7 +29,7 @@
 </header>
 
 <header class="hero" id="top" data-s="hero">
-  <img class="hero-bg" src="img/bus-rain.jpg" width="2000" height="1136" alt="비 오는 밤, 불이 켜진 버스 정류장" fetchpriority="high">
+  <img class="hero-bg" src="img/bus-rain.webp" srcset="img/bus-rain-s.webp 1300w, img/bus-rain.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" alt="비 오는 밤, 불이 켜진 버스 정류장" fetchpriority="high">
   <div class="hero-in">
     <h1 data-e="hero-title">배경 채팅</h1>
     <p data-e="hero-sub">스케치업에서 채팅으로 웹툰 배경 만드는 확장 프로그램</p>
@@ -41,7 +43,7 @@
     <h2 data-e="make-title">채팅으로 배경 만들기</h2>
     <p data-e="make-text">스케치업에 채팅창이 뜨는데 거기에 필요한 배경을 적으면 됩니다. 아래 정류장이 이 문장 그대로 보내서 나온 거고 2분 39초 걸렸어요.</p>
     <blockquote class="sent" data-e="make-sent">한적한 동네 버스 정류장 배경 만들어 줘. 지붕 있는 정류장이랑 벤치, 표지판, 가로등, 나무 두 그루, 뒤에 낮은 담장. 묻지 말고 바로 만들고 장면 하나 저장해 줘.</blockquote>
-    <figure class="cut scene" id="scene"><img src="img/bus-day.jpg" width="2000" height="1136" loading="lazy" alt="맑은 낮의 버스 정류장. 벤치와 표지판, 가로등, 나무 두 그루가 있고 뒤로 낮은 담장과 벽돌 건물이 보임"></figure>
+    <figure class="cut scene" id="scene"><img src="img/bus-day.webp" srcset="img/bus-day-s.webp 1300w, img/bus-day.webp 2000w" sizes="(max-width: 860px) 100vw, 860px" width="2000" height="1136" loading="lazy" alt="맑은 낮의 버스 정류장. 벤치와 표지판, 가로등, 나무 두 그루가 있고 뒤로 낮은 담장과 벽돌 건물이 보임"></figure>
     <div class="moods" id="moods" role="group" aria-label="시간대와 날씨"></div>
     <p class="cap" data-e="make-cap">버튼 누르면 시간대, 날씨가 바뀝니다. 배경은 같은 거예요.</p>
   </div>
@@ -56,8 +58,8 @@
         <p data-e="pin-text2">사진은 포장마차 천막을 빨간색으로 바꾸고 의자 하나만 넘어뜨려 달라고 한 건데, 32초 걸렸습니다.</p>
         <p data-e="pin-text3">별로면 되돌리기 누르면 요청 전으로 돌아가요.</p>
       </div>
-      <div class="cut"><img src="img/ui-pins.png" width="668" height="1324" loading="lazy" alt="포장마차 그림에 번호 핀 두 개를 꽂고 천막 색을 빨강으로, 이 의자만 넘어뜨리기라고 적은 채팅창"></div>
-      <div class="cut"><img src="img/ui-compare.png" width="668" height="1324" loading="lazy" alt="고치기 전과 고친 뒤를 반씩 보여 주는 채팅창. 천막이 빨간색으로 바뀜"></div>
+      <div class="cut"><img src="img/ui-pins.webp" width="668" height="1324" loading="lazy" alt="포장마차 그림에 번호 핀 두 개를 꽂고 천막 색을 빨강으로, 이 의자만 넘어뜨리기라고 적은 채팅창"></div>
+      <div class="cut"><img src="img/ui-compare.webp" width="668" height="1324" loading="lazy" alt="고치기 전과 고친 뒤를 반씩 보여 주는 채팅창. 천막이 빨간색으로 바뀜"></div>
     </div>
   </div>
 </section>
@@ -67,11 +69,11 @@
     <h2 data-e="psd-title">PSD 레이어 분리</h2>
     <p data-e="psd-text">선화, 색, 그림자가 따로 저장돼서 클튜나 포토샵에서 이어서 작업할 수 있습니다. 하나씩 꺼 보세요.</p>
     <div class="cut stack" id="stack">
-      <img data-layer="color" src="img/alley-color.jpg" width="2000" height="1137" loading="lazy" alt="벚꽃이 핀 골목길. 왼쪽은 편의점, 오른쪽은 목욕탕, 가운데로 계단이 올라감">
-      <img data-layer="mood" src="img/alley-mood.jpg" width="2000" height="1137" loading="lazy" alt="">
-      <img data-layer="shadow" src="img/alley-shadow.jpg" width="2000" height="1137" loading="lazy" alt="">
-      <img data-layer="glow" src="img/alley-glow.jpg" width="2000" height="1137" loading="lazy" alt="">
-      <img data-layer="line" src="img/alley-line.png" width="2000" height="1137" loading="lazy" alt="">
+      <img data-layer="color" src="img/alley-color.webp" width="2000" height="1137" loading="lazy" alt="벚꽃이 핀 골목길. 왼쪽은 편의점, 오른쪽은 목욕탕, 가운데로 계단이 올라감">
+      <img data-layer="mood" src="img/alley-mood.webp" width="2000" height="1137" loading="lazy" alt="">
+      <img data-layer="shadow" src="img/alley-shadow.webp" width="2000" height="1137" loading="lazy" alt="">
+      <img data-layer="glow" src="img/alley-glow.webp" width="2000" height="1137" loading="lazy" alt="">
+      <img data-layer="line" src="img/alley-line.webp" width="2000" height="1137" loading="lazy" alt="">
     </div>
     <div class="layers" id="layer-list" role="group" aria-label="레이어 켜고 끄기">
       <label><input type="checkbox" name="line" checked><span>선화</span></label>
@@ -85,7 +87,7 @@
 </section>
 
 <section class="full" id="pocha" data-s="pocha">
-  <img src="img/pocha.jpg" width="1400" height="720" loading="lazy" alt="밤 골목의 주황색 포장마차. 간판에 골목 포장마차라고 적혀 있고 앞에 의자와 테이블, 위에 전구 줄이 있음">
+  <img src="img/pocha.webp" width="1400" height="720" loading="lazy" alt="밤 골목의 주황색 포장마차. 간판에 골목 포장마차라고 적혀 있고 앞에 의자와 테이블, 위에 전구 줄이 있음">
   <p class="cap" data-e="pocha-cap">채팅으로 만든 포장마차. 간판 이름은 안 적어 줬는데 AI가 지어서 넣은 거</p>
 </section>
 
@@ -93,7 +95,7 @@
   <div class="col">
     <h2 data-e="grade-title">시간대, 날씨 보정</h2>
     <p data-e="grade-text">새벽, 노을 이런 걸 고르면 하늘이랑 그림자, 불빛까지 같이 바뀝니다. 해 방향하고 선 굵기도 여기서 조절해요.</p>
-    <figure class="cut"><img src="img/ui-grade-3.png" width="1317" height="859" loading="lazy" alt="보정 창. 가운데에 새벽빛 산속 누각, 아래에 시간대 여섯 개, 오른쪽에 햇빛과 그림자 조절이 있음"></figure>
+    <figure class="cut"><img src="img/ui-grade-3.webp" width="1317" height="859" loading="lazy" alt="보정 창. 가운데에 새벽빛 산속 누각, 아래에 시간대 여섯 개, 오른쪽에 햇빛과 그림자 조절이 있음"></figure>
   </div>
 </section>
 
@@ -103,8 +105,8 @@
     <p data-e="nature-text">소나무, 바위, 절벽, 폭포, 꽃밭, 누각, 정자, 구름다리는 기본으로 들어 있어서 따로 안 받아도 됩니다.</p>
   </div>
   <div class="strip">
-    <img src="img/pavilion.jpg" loading="lazy" width="2000" height="1042" alt="노을 진 산속. 풀밭 언덕에서 구름다리를 건너면 절벽 위에 기둥을 세워 지은 누각이 있음">
-    <img src="img/nature-c.jpg" loading="lazy" width="1300" height="917" alt="산을 배경으로 코스모스가 핀 들판">
+    <img src="img/pavilion.webp" srcset="img/pavilion-s.webp 1300w, img/pavilion.webp 2000w" sizes="100vw" loading="lazy" width="2000" height="1042" alt="노을 진 산속. 풀밭 언덕에서 구름다리를 건너면 절벽 위에 기둥을 세워 지은 누각이 있음">
+    <img src="img/nature-c.webp" loading="lazy" width="1300" height="917" alt="산을 배경으로 코스모스가 핀 들판">
   </div>
 </section>
 
@@ -112,8 +114,8 @@
   <div class="col">
     <h2 data-e="plan-title">평면도로 방 만들기</h2>
     <p data-e="plan-text">방 크기 넣고 가구 놓으면 스케치업에 그대로 만들어집니다. AI 안 쓰는 기능이라 구독 사용량은 안 줄어요.</p>
-    <figure class="cut"><img src="img/ui-plan.png" loading="lazy" width="1314" height="859" alt="평면 그리기 창. 가로 9m, 세로 7.4m 교실에 책상이 줄지어 놓여 있음"></figure>
-    <figure class="cut next"><img src="img/room.jpg" loading="lazy" width="1600" height="869" alt="같은 평면으로 만들어진 교실. 노을빛이 들고 천장 조명이 켜져 있음"></figure>
+    <figure class="cut"><img src="img/ui-plan.webp" loading="lazy" width="1314" height="859" alt="평면 그리기 창. 가로 9m, 세로 7.4m 교실에 책상이 줄지어 놓여 있음"></figure>
+    <figure class="cut next"><img src="img/room.webp" loading="lazy" width="1600" height="869" alt="같은 평면으로 만들어진 교실. 노을빛이 들고 천장 조명이 켜져 있음"></figure>
     <p class="cap" data-e="plan-cap">위 평면도로 만든 교실</p>
   </div>
 </section>

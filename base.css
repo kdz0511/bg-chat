@@ -1,11 +1,5 @@
 /* 모든 페이지가 같이 쓰는 글꼴, 색, 기본값과 위쪽 메뉴
    크기에 붙은 --k는 글 하나, --kt는 제목 전체, --kb는 본문 전체의 배율이고 편집 화면에서 바꾼다. */
-@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Pretendard"; src: url("font/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Pretendard"; src: url("font/Pretendard-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Pretendard"; src: url("font/Pretendard-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 
 :root {
   color-scheme: light;

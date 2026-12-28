@@ -32,6 +32,7 @@ const TOOLS = [
 ];
 
 /* 정류장 그림의 시간대와 날씨 바꾸기 */
+const BUS = key => `img/bus-${key}-s.webp 1300w, img/bus-${key}.webp 2000w`;
 {
   const scene = $('scene'), box = $('moods');
   let now = 'day';
@@ -39,17 +40,22 @@ const TOOLS = [
     if (key === now) return;
     now = key;
     box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === key));
-    const next = el('img', { src: `img/bus-${key}.jpg`, alt, className: 'in' });
+    const next = el('img', { sizes: '(max-width: 860px) 100vw, 860px', srcset: BUS(key), src: `img/bus-${key}.webp`, alt, className: 'in' });
     try { await next.decode(); } catch { /* 못 읽어도 그대로 보여 준다 */ }
     if (now !== key) return;
     const old = [...scene.children];
     scene.append(next);
     setTimeout(() => old.forEach(n => n.remove()), 460);
   };
+  /* 누르기 전에 받아 둔다. */
+  const got = { day: true };
+  const ready = key => { if (got[key]) return; got[key] = el('img', { sizes: '(max-width: 860px) 100vw, 860px', srcset: BUS(key), src: `img/bus-${key}.webp` }); };
+  ahead(() => MOODS.forEach(([key]) => ready(key)));
   box.append(...MOODS.map(([key, name, alt]) => {
     const b = el('button', { type: 'button', value: key, textContent: name });
     b.setAttribute('aria-pressed', key === now);
     b.onclick = () => show(key, alt);
+    b.onpointerenter = () => ready(key);
     return b;
   }));
 }
@@ -66,7 +72,7 @@ const TOOLS = [
 /* 채팅창 안에서 열리는 도구는 창이 세로로 길고, 아래 다섯 개는 큰 창이 따로 뜬다. 숫자는 창 그림의 높이 */
 const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 740, mirror: 434, hide: 1284, here: 1224, person: 1216 };
 
-/* 도구: 왼쪽에서 고르면 오른쪽에 도구 창과 결과가 보인다. 그림은 고른 도구 것만 받아 온다. */
+/* 도구: 왼쪽에서 고르면 오른쪽에 도구 창과 결과가 보인다.  */
 {
   const list = $('tool-list'), show = $('tool-show'), across = matchMedia('(max-width: 860px)');
   const named = (key, tag, textContent, className = '') => { const n = el(tag, { textContent, className }); n.dataset.e = key; return n; };
@@ -80,6 +86,7 @@ const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 74
     const tab = el('button', { type: 'button', id: `tool-${key}`, onclick: () => pick(i) }, el('img', { src: `icon/${key}.svg`, alt: '', width: 28, height: 28 }), named(`tool-${key}`, 'span', name));
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', `show-${key}`);
+    tab.onpointerenter = tab.onfocus = () => fetchNow(panels[i]);
     tab.onkeydown = e => {
       const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
       if (!step) return;
@@ -90,7 +97,7 @@ const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 74
     const figure = (src, width, height, alt, id, cap, className = '') => el('figure', { className }, el('img', { loading: 'lazy', width, height, alt, src: `img/tool/${src}` }), named(`tool-${key}-${id}`, 'figcaption', cap));
     const panel = el('div', { id: `show-${key}`, className: wide ? 'wide' : '' }, named(`tool-${key}-text`, 'p', text),
       figure(`${key}-ui.webp`, wide ? 1317 : 673, wide ? 857 : UI_HIGH[key] || 1300, `${name} 창`, 'ui', '도구 창', 'ui'),
-      el('div', { className: 'results' }, ...shots.map(([file, cap], k) => figure(`${file}.jpg`, 1040, 650, `${name}: ${cap}`, `cap${k + 1}`, cap))));
+      el('div', { className: 'results' }, ...shots.map(([file, cap], k) => figure(`${file}.webp`, 1040, 650, `${name}: ${cap}`, `cap${k + 1}`, cap))));
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
     tabs.push(tab);

@@ -10,7 +10,9 @@
 <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
 <meta property="og:url" content="https://kdz0511.github.io/bg-chat/">
 <link rel="icon" href="icon/app.svg" type="image/svg+xml">
-<link rel="preload" href="font/Pretendard-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/Pretendard-ExtraBold-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/Pretendard-Medium-site.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="home.css">
 </head>
@@ -58,12 +60,12 @@
 
 <section class="long weather" id="weather" data-s="home-weather">
   <div class="stay">
-    <img src="img/bus-dawn.jpg" width="2000" height="1136" loading="lazy" alt="새벽 버스 정류장">
-    <img src="img/bus-day.jpg" width="2000" height="1136" loading="lazy" alt="낮 버스 정류장">
-    <img src="img/bus-sunset.jpg" width="2000" height="1136" loading="lazy" alt="노을 버스 정류장">
-    <img src="img/bus-night.jpg" width="2000" height="1136" loading="lazy" alt="밤 버스 정류장">
-    <img src="img/bus-rain.jpg" width="2000" height="1136" loading="lazy" alt="비 오는 날 버스 정류장">
-    <img src="img/bus-snow.jpg" width="2000" height="1136" loading="lazy" alt="눈 오는 날 버스 정류장">
+    <img src="img/bus-dawn.webp" srcset="img/bus-dawn-s.webp 1300w, img/bus-dawn.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" loading="lazy" alt="새벽 버스 정류장">
+    <img src="img/bus-day.webp" srcset="img/bus-day-s.webp 1300w, img/bus-day.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" loading="lazy" alt="낮 버스 정류장">
+    <img src="img/bus-sunset.webp" srcset="img/bus-sunset-s.webp 1300w, img/bus-sunset.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" loading="lazy" alt="노을 버스 정류장">
+    <img src="img/bus-night.webp" srcset="img/bus-night-s.webp 1300w, img/bus-night.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" loading="lazy" alt="밤 버스 정류장">
+    <img src="img/bus-rain.webp" srcset="img/bus-rain-s.webp 1300w, img/bus-rain.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" loading="lazy" alt="비 오는 날 버스 정류장">
+    <img src="img/bus-snow.webp" srcset="img/bus-snow-s.webp 1300w, img/bus-snow.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" loading="lazy" alt="눈 오는 날 버스 정류장">
     <div class="say">
       <h2 data-e="home-weather-t">시간대, 날씨 바꾸기</h2>
       <p data-e="home-weather">정류장은 한 번만 만들었고 시간대랑 날씨만 바꾼 겁니다.</p>
@@ -77,23 +79,23 @@
   <ul>
     <li><a href="detail.html#pin">
       <span class="row-text"><b data-e="home-pin-t">핀 찍어서 고치기</b><span data-e="home-pin">그림에서 고칠 데를 누르고 적으면 거기만 고칩니다.</span></span>
-      <img src="img/ui-compare.png" width="668" height="1324" loading="lazy" alt="고치기 전과 고친 뒤를 비교하는 채팅창">
+      <img src="img/ui-compare.webp" width="668" height="1324" loading="lazy" alt="고치기 전과 고친 뒤를 비교하는 채팅창">
     </a></li>
     <li><a href="detail.html#plan">
       <span class="row-text"><b data-e="home-plan-t">평면도로 방 만들기</b><span data-e="home-plan">방 크기 넣고 가구 놓으면 그대로 만들어집니다. AI는 안 씁니다.</span></span>
-      <img src="img/room.jpg" width="1600" height="869" loading="lazy" alt="평면도로 만든 교실">
+      <img src="img/room.webp" width="1600" height="869" loading="lazy" alt="평면도로 만든 교실">
     </a></li>
     <li><a href="detail.html#nature">
       <span class="row-text"><b data-e="home-nature-t">자연물, 동양풍 소재</b><span data-e="home-nature">소나무, 절벽, 폭포, 누각, 구름다리까지 기본으로 들어 있어요.</span></span>
-      <img src="img/pavilion.jpg" width="2000" height="1042" loading="lazy" alt="노을 진 산속 절벽 위 누각과 구름다리">
+      <img src="img/pavilion.webp" srcset="img/pavilion-s.webp 1300w, img/pavilion.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1042" loading="lazy" alt="노을 진 산속 절벽 위 누각과 구름다리">
     </a></li>
     <li><a href="detail.html#grade">
       <span class="row-text"><b data-e="home-grade-t">보정 창</b><span data-e="home-grade">하늘, 그림자, 불빛, 선 굵기를 한 화면에서 조절합니다.</span></span>
-      <img src="img/ui-grade-3.png" width="1317" height="859" loading="lazy" alt="누각 그림을 보정하는 창">
+      <img src="img/ui-grade-3.webp" width="1317" height="859" loading="lazy" alt="누각 그림을 보정하는 창">
     </a></li>
     <li><a href="detail.html#tools">
       <span class="row-text"><b data-e="home-tools-t">AI 안 쓰는 도구 17개</b><span data-e="home-tools">카메라, 렌즈, 투시 격자, 흩뿌리기 같은 것들. 인터넷 끊겨도 됩니다.</span></span>
-      <img src="img/pocha.jpg" width="1400" height="720" loading="lazy" alt="밤 골목의 포장마차">
+      <img src="img/pocha.webp" width="1400" height="720" loading="lazy" alt="밤 골목의 포장마차">
     </a></li>
   </ul>
 </section>

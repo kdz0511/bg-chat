@@ -25,6 +25,26 @@ const el = (tag, props = {}, ...kids) => {
 document.querySelectorAll('[data-version]').forEach(n => { n.textContent = RELEASE.version; });
 document.querySelectorAll('[data-size]').forEach(n => { n.textContent = RELEASE[n.dataset.size]; });
 
+/* 처음 화면이 다 뜬 다음, 아래쪽 그림을 보는 곳에서 가까운 순서로 세 장씩 미리 받는다. 데이터 절약을 켠 폰에서는 하지 않는다. */
+const fetchNow = box => box.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+const ahead = (() => {
+  const later = [];
+  const line = navigator.connection || {};
+  if (line.saveData || /2g/.test(line.effectiveType || '')) return () => {};
+  const far = i => { const r = (i.closest('section') || i).getBoundingClientRect(); return r.bottom < 0 ? -r.bottom + 4000 : Math.max(0, r.top); };
+  const next = () => {
+    const rest = [...document.querySelectorAll('img[loading="lazy"]')];
+    if (!rest.length) return later.splice(0).forEach(f => f());
+    const i = rest.reduce((a, b) => far(b) < far(a) ? b : a);
+    i.loading = 'eager';
+    if (i.complete && i.naturalWidth) return next();
+    i.addEventListener('load', next, { once: true });
+    i.addEventListener('error', next, { once: true });
+  };
+  addEventListener('load', () => setTimeout(() => { next(); next(); next(); }, 200));
+  return f => later.push(f);
+})();
+
 /* 다운로드. 보통은 링크가 그대로 파일을 내려받는다.
    claude.ai 미리보기 안에서는 링크 다운로드가 막혀 있어서 그쪽 저장 기능을 쓴다. */
 if (window.claude && typeof window.claude.use === 'function') {
