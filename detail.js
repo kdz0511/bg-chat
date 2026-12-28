@@ -10,24 +10,25 @@ const MOODS = [
   ['snow', '눈', '흐린 낮에 눈이 내리는 버스 정류장']
 ];
 
+/* 아이콘, 이름, 설명, 그림들 [파일, 그림 아래 글] */
 const TOOLS = [
-  ['shots', '장면 뽑기'],
-  ['grade', '보정'],
-  ['lens', '렌즈와 투시선'],
-  ['grid', '투시 격자'],
-  ['clip', '클튜로 보내기'],
-  ['camera', '카메라'],
-  ['sun', '빛과 그림자'],
-  ['mood', '분위기와 선'],
-  ['mirror', '비친 모습'],
-  ['hide', '보이기와 숨기기'],
-  ['here', '장면마다 다르게'],
-  ['move', '옮기고 돌리기'],
-  ['plan', '평면 그리기'],
-  ['spray', '흩뿌리고 채우기'],
-  ['field', '꽃밭과 억새밭'],
-  ['person', '사람 모형'],
-  ['smash', '벽 부수기']
+  ['shots', '장면 뽑기', '장면 여러 개를 골라 두면 선화, 색, 그림자로 나눠서 한 번에 저장합니다.', [['shots', '선화, 색, 그림자, 합친 그림']]],
+  ['grade', '보정', '시간대랑 날씨 고르고 해 방향, 구름, 선까지 만진 다음 PSD나 PNG로 저장해요.', [['raw', '스케치업 화면'], ['grade-b', '노을로 보정']]],
+  ['lens', '렌즈와 투시선', '어안렌즈처럼 휘게 하거나 투시선을 얹어서 저장합니다. 360도 그림도 돼요.', [['raw', '스케치업 화면'], ['lens-b', '화각 120도에 투시선 표시']]],
+  ['grid', '투시 격자', '바닥 양쪽에 점 두 개씩 찍으면 투시에 맞는 격자가 나옵니다. 격자만 투명하게 저장할 수 있어요.', [['grid-a', '스케치업 화면'], ['grid-b', '점 네 개 찍은 뒤']]],
+  ['clip', '클튜로 보내기', '클튜에서 여는 3D 파일로 저장합니다. 어떻게 나눌지는 저장할 때 고르면 됩니다.', [['room', '스케치업 화면'], ['clip-b', '저장하는 창']]],
+  ['camera', '카메라', '화각이랑 눈높이를 숫자로 맞추고, 마음에 드는 각도는 저장해 두고 씁니다.', [['room', '눈높이 155cm, 화각 62도'], ['camera-b', '눈높이 45cm, 화각 84도']]],
+  ['sun', '빛과 그림자', '해를 끌어서 옮기면 그림자가 바로 따라옵니다. 물체 하나만 그림자를 뺄 수도 있어요.', [['sun-a', '왼쪽에서 비출 때'], ['sun-b', '오른쪽에서 비출 때']]],
+  ['mood', '분위기와 선', '보정 말고 스케치업 화면 자체를 노을이나 밤으로 바꿉니다. 선 굵기도 여기 있어요.', [['mood-a', '맑은 낮'], ['mood-b', '노을, 굵은 선']]],
+  ['mirror', '비친 모습', '바닥이나 거울을 고르면 거기에 비친 모습을 만들어 줍니다.', [['mirror-a', '쓰기 전'], ['mirror-b', '바닥에 비친 모습']]],
+  ['hide', '보이기와 숨기기', '앞벽이나 천장 치우고 안쪽 볼 때 씁니다. 안 보이는 물체 찾는 것도 있어요.', [['hide-a', '쓰기 전'], ['hide-b', '앞벽이랑 천장 숨김']]],
+  ['here', '장면마다 다르게', '장면마다 물건 자리를 따로 기억합니다. 장면만 누르면 의자가 알아서 옮겨져요.', [['here-a', '컷 1'], ['here-b', '컷 2']]],
+  ['move', '옮기고 돌리기', '끌어서 돌리고, 누른 자리로 옮기고, 옆 물건에 붙입니다.', [['move-a', '쓰기 전'], ['move-b', '벤치 옮기고 돌림']]],
+  ['plan', '평면 그리기', '방 크기 정하고 문, 창문, 가구 놓으면 그대로 방이 만들어집니다.', [['plan-a', '평면 그리는 창'], ['grid-a', '만들어진 교실']]],
+  ['spray', '흩뿌리고 채우기', '빈 선반 칸을 누르면 책이나 병이 채워집니다. 풀이랑 돌은 바닥에 문질러서 뿌려요.', [['spray-a', '빈 책장'], ['spray-b', '칸마다 채운 뒤']]],
+  ['field', '꽃밭과 억새밭', '심을 자리를 그리면 꽃이 한꺼번에 심깁니다. 꽃밭 위를 끌면 길도 나요.', [['field-a', '쓰기 전'], ['field-b', '코스모스 2,150송이']]],
+  ['person', '사람 모형', '크기 비교할 때 세워 두는 사람입니다. 이 사람 눈높이로 보는 것도 돼요.', [['person-a', '쓰기 전'], ['person-b', '자세 다섯 가지']]],
+  ['smash', '벽 부수기', '벽에 금을 내거나 구멍을 뚫고, 조각을 날릴 수 있습니다.', [['smash-a', '쓰기 전'], ['smash-b', '터뜨린 뒤']]]
 ];
 
 /* 정류장 그림의 시간대와 날씨 바꾸기 */
@@ -62,10 +63,37 @@ const TOOLS = [
   draw();
 }
 
-/* 도구 목록 */
-const named = (icon, name) => { const n = el('span', { textContent: name }); n.dataset.e = `tool-${icon}`; return n; };
-$('tool-list').append(...TOOLS.map(([icon, name]) => el('li', {},
-  el('img', { src: `icon/${icon}.svg`, alt: '', width: 40, height: 40 }), named(icon, name))));
+/* 도구: 왼쪽에서 고르면 오른쪽에 결과가 보인다. 그림은 고른 도구 것만 받아 온다. */
+{
+  const list = $('tool-list'), show = $('tool-show'), across = matchMedia('(max-width: 860px)');
+  const named = (key, tag, textContent, className = '') => { const n = el(tag, { textContent, className }); n.dataset.e = key; return n; };
+  const tabs = [], panels = [];
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (across.matches) list.scrollTo({ left: tabs[i].offsetLeft - (list.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
+    if (focus) tabs[i].focus({ preventScroll: across.matches });
+  };
+  TOOLS.forEach(([key, name, text, shots], i) => {
+    const tab = el('button', { type: 'button', id: `tool-${key}`, onclick: () => pick(i) }, el('img', { src: `icon/${key}.svg`, alt: '', width: 28, height: 28 }), named(`tool-${key}`, 'span', name));
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', `show-${key}`);
+    tab.onkeydown = e => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      pick((i + step + TOOLS.length) % TOOLS.length, true);
+    };
+    const panel = el('div', { id: `show-${key}` }, named(`tool-${key}-text`, 'p', text),
+      ...shots.map(([file, cap], k) => el('figure', {}, el('img', { loading: 'lazy', width: 1040, height: 650, alt: `${name}: ${cap}`, src: `img/tool/${file}.jpg` }), named(`tool-${key}-cap${k + 1}`, 'figcaption', cap))));
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    tabs.push(tab);
+    panels.push(panel);
+  });
+  list.append(...tabs);
+  show.append(...panels);
+  pick(0);
+}
 
 /* 설치: 윈도우와 맥 */
 {
