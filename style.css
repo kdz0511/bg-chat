@@ -1,4 +1,4 @@
-/* 상세페이지에서만 쓰는 것. 바탕, 제목, 버튼, 메뉴는 base.css에 있다. */
+/* 화면 구역마다 쓰는 것. 바탕, 제목, 버튼, 메뉴는 base.css에 있다. */
 section { --gap: clamp(96px, 11vw, 170px); padding-block: calc(var(--gap) * var(--pt, 1)) calc(var(--gap) * var(--pb, 1)); }
 .text p { max-width: 560px; margin-top: 16px; }
 .cap { margin-top: 14px; color: #b6c4d3; font-size: calc(.89em * var(--k, 1)); }
@@ -11,10 +11,31 @@ figure img { width: 100%; }
 .cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cover::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(11 21 36 / .86)); pointer-events: none; }
 .cover > div { position: relative; z-index: 1; }
-.hero { --side: clamp(18px, 4vw, 64px); padding-inline: var(--side); }
-.hero::after { background: linear-gradient(transparent, rgb(11 21 36 / .8) 62%, #0b1524); }
-.hero h1 { font-size: calc(clamp(64px, 10.5vw, 168px) * var(--kt, 1) * var(--k, 1)); }
-.hero p { margin: 12px 0 28px; font-size: calc(clamp(18px, 1.6vw, 24px) * var(--k, 1)); }
+
+/* 첫 화면: 선화만 있다가 마우스가 닿은 곳만 색이 찬다 */
+.hero { position: relative; display: flex; align-items: flex-end; height: 100vh; height: 100svh; min-height: 620px; padding-bottom: clamp(34px, 7vh, 76px); overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero .line { opacity: .62; }
+.hero .full { -webkit-mask: radial-gradient(circle var(--r, 24vw) at var(--x, 68%) var(--y, 40%), #000 45%, transparent); mask: radial-gradient(circle var(--r, 24vw) at var(--x, 68%) var(--y, 40%), #000 45%, transparent); }
+.hero::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(11 21 36 / .82) 62%, #0b1524); pointer-events: none; }
+.hero-in { position: relative; z-index: 1; }
+.hero-in p { margin: 18px 0 28px; font-size: calc(clamp(18px, 1.6vw, 24px) * var(--k, 1)); }
+
+/* 스크롤하는 동안 화면이 멈춰 있는 구간 */
+.long { position: relative; height: 280vh; padding: 0; }
+.long .stay { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.say { position: absolute; z-index: 2; left: var(--side); right: var(--side); max-width: 560px; }
+.say p { margin-top: 14px; }
+
+/* 레이어 */
+.layers .say { top: clamp(100px, 16vh, 170px); max-width: 430px; }
+.space { position: absolute; inset: 0; perspective: 2200px; }
+.sheet { --p: 0; position: absolute; left: 66%; top: 52%; width: min(46vw, 82vh, 860px); aspect-ratio: 1200 / 682; margin: calc(min(46vw, 82vh, 860px) * -.284) 0 0 calc(min(46vw, 82vh, 860px) * -.5);
+  transform: rotateX(calc(var(--p) * 60deg)) rotateZ(calc(var(--p) * -36deg)) translateZ(calc(var(--p) * var(--z))); }
+.sheet:nth-child(1) { --z: -225px; } .sheet:nth-child(2) { --z: -75px; } .sheet:nth-child(3) { --z: 75px; } .sheet:nth-child(4) { --z: 225px; } .whole { --z: 226px; }
+.sheet img { width: 100%; height: 100%; outline: 1px solid rgb(156 204 245 / .55); }
+.sheet:nth-child(n+2):not(.whole) img { background: rgb(120 170 220 / .07); }
+.sheet i { position: absolute; right: 100%; top: 0; padding-right: 16px; white-space: nowrap; font-style: normal; font-weight: 700; font-size: 22px; opacity: var(--p); }
 
 /* 채팅으로 만들기: 스크롤하면 요청 글이 한 단어씩 켜지고, 다 켜지면 그림이 땅부터 올라온다. */
 .make { padding: 0; }
@@ -39,24 +60,6 @@ figure img { width: 100%; }
 /* 핀 */
 .pin .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); max-width: 860px; }
 .pin img { width: 100%; }
-
-/* 레이어 */
-.stack { position: relative; aspect-ratio: 2000 / 1137; isolation: isolate; background: #fff; }
-.stack img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stack img[hidden] { display: none; }
-.stack [data-layer="mood"], .stack [data-layer="shadow"] { mix-blend-mode: multiply; }
-.stack [data-layer="glow"] { mix-blend-mode: plus-lighter; }
-.layers { margin-top: 32px; border-top: 1px solid #3a4b60; }
-.layers label { display: flex; align-items: center; gap: 14px; min-height: 54px; border-bottom: 1px solid #3a4b60; font-weight: 700; cursor: pointer; }
-.layers label:hover { color: #9cccf5; }
-.layers input { width: 21px; height: 21px; margin: 0; accent-color: #9cccf5; }
-
-/* 큰 그림 */
-.wide-shot { margin-top: clamp(32px, 4vw, 56px); }
-.field img { width: 100%; height: clamp(260px, 56vw, 900px); object-fit: cover; object-position: 50% 70%; }
-.field { padding: 0; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); }
-.pair img { aspect-ratio: 1314 / 859; object-fit: cover; }
 
 /* 도구 */
 .tool-box { display: grid; grid-template-columns: 250px 1fr; gap: clamp(24px, 3vw, 48px); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
@@ -130,15 +133,12 @@ figure img { width: 100%; }
 [role="tabpanel"][hidden] { display: none; }
 
 @media (max-width: 860px) {
-  .half, .faq, .install, .pair { grid-template-columns: 1fr; }
+  .half, .faq, .install { grid-template-columns: 1fr; }
   .cover { min-height: 520px; }
-  .hero > img { object-position: 42% 100%; }
-  #pocha > img { object-position: 60% 50%; }
   .make .stay { display: block; }
   .make .text { padding: 96px var(--side) 32px; }
   .scene { height: 118vw; max-height: 760px; }
   .scene img { object-position: 38% 50%; }
-  .field img { height: 78vw; }
   .tool-box { grid-template-columns: 1fr; gap: 24px; }
   .fit:not(.wide) .ui { order: 1; max-width: 420px; }
   .tool-list { display: flex; overflow-x: auto; margin-inline: calc(var(--side) * -1); padding-inline: 12px; }
@@ -149,4 +149,15 @@ figure img { width: 100%; }
   @supports not selector(::-webkit-scrollbar) { .tool-list { scrollbar-width: thin; scrollbar-color: #5d7894 #1b2a3e; } }
   .tool-list button { flex: none; flex-direction: column; justify-content: flex-start; gap: 6px; width: 92px; min-height: 90px; padding: 12px 6px 8px; text-align: center; }
   .tool-list button + button { border-top: 0; border-left: 1px solid #3a4b60; }
+}
+@media (max-width: 760px) {
+  .hero > img { object-position: 46% 40%; }
+  .hero .full { --r: 48vw; }
+  .sheet { left: 56%; top: 62%; width: 66vw; margin: -18.7vw 0 0 -33vw; }
+  .sheet:nth-child(1) { --z: -135px; } .sheet:nth-child(2) { --z: -45px; } .sheet:nth-child(3) { --z: 45px; } .sheet:nth-child(4) { --z: 135px; } .whole { --z: 136px; }
+  .sheet i { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .long { height: auto; }
+  .long .stay { position: relative; }
 }

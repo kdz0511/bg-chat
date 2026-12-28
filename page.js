@@ -1,5 +1,50 @@
-/* 상세페이지에서만 쓰는 것 */
+/* 페이지 안에서 움직이는 것들 */
 'use strict';
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = n => Math.min(1, Math.max(0, n));
+
+/* 첫 화면: 마우스가 있는 곳에 색을 채운다. 가만히 두면 알아서 천천히 움직인다. */
+{
+  const hero = $('hero'), full = hero.querySelector('.full');
+  let x = .68, y = .4, tx = x, ty = y, touched = -9999, seen = true;
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; touched = performance.now();
+    if (still) { x = tx; y = ty; put(); }
+  }, { passive: true });
+  const put = () => { full.style.setProperty('--x', `${(x * 100).toFixed(2)}%`); full.style.setProperty('--y', `${(y * 100).toFixed(2)}%`); };
+  const tick = now => {
+    if (!seen) return;
+    if (now - touched > 2500) { const t = now / 1000; tx = .56 + Math.sin(t * .42) * .3; ty = .36 + Math.sin(t * .63 + 1) * .16; }
+    x += (tx - x) * .07; y += (ty - y) * .07;
+    put();
+    requestAnimationFrame(tick);
+  };
+  if (!still) {
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(tick); }).observe(hero);
+    requestAnimationFrame(tick);
+  }
+}
+
+/* 스크롤에 맞춰 PSD 레이어를 벌린다. */
+{
+  const layers = $('layers'), sheets = [...$('space').children], whole = sheets[sheets.length - 1];
+  const split = p => { sheets.forEach(s => s.style.setProperty('--p', p.toFixed(4))); whole.style.opacity = clamp(1 - p * 5); };
+  let asked = false;
+  const draw = () => {
+    asked = false;
+    const r = layers.getBoundingClientRect(), p = clamp((clamp(-r.top / Math.max(1, r.height - innerHeight)) - .08) / .62);
+    split(p * p * (3 - 2 * p));
+  };
+  if (still) split(1);
+  else {
+    const ask = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    draw();
+  }
+}
 
 const MOODS = [
   ['dawn', '새벽', '보랏빛 새벽, 불이 켜진 버스 정류장'],
@@ -83,15 +128,6 @@ const BUS = key => `img/bus-${key}-s.webp 1300w, img/bus-${key}.webp 2000w`;
   const ask = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
-  draw();
-}
-
-/* PSD 레이어 켜고 끄기 */
-{
-  const list = $('layer-list'), stack = $('stack');
-  const boxes = [...list.querySelectorAll('input')];
-  const draw = () => boxes.forEach(b => { stack.querySelector(`[data-layer="${b.name}"]`).hidden = !b.checked; });
-  list.addEventListener('change', draw);
   draw();
 }
 

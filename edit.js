@@ -77,7 +77,7 @@ window.startEditor = (first, store) => {
   const check = (name, on, set) => { const c = h('input', { type: 'checkbox', checked: on, onchange: () => set(c.checked) }); return h('label', { className: 'ed-check' }, c, name); };
 
   /* 같은 종류의 글 */
-  const KINDS = [['h1', '첫 화면 제목'], ['h2', '제목'], ['.cap', '사진 설명'], ['.tools li span', '도구 이름'], ['summary', '질문'], ['details p', '답변'], ['.install li b', '설치 순서'], ['.install li span', '설치 설명'], ['.button', '받기 버튼'], ['section p', '본문']];
+  const KINDS = [['h1', '첫 화면 제목'], ['h2', '제목'], ['.cap', '사진 설명'], ['.tool-list span', '도구 이름'], ['summary', '질문'], ['details p', '답변'], ['.install li b', '설치 순서'], ['.install li span', '설치 설명'], ['.button', '받기 버튼'], ['section p', '본문']];
   const kindOf = el => KINDS.find(([css]) => el.matches(css));
 
   const backOf = el => { for (let n = el; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor; if (!/, 0\)$/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
