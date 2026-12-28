@@ -66,15 +66,41 @@ figure img { width: 100%; }
 .tool-list button:hover { color: #9cccf5; }
 .tool-list button[aria-selected="true"] { background: var(--blue); color: #fff; font-weight: 700; }
 .tool-list img { flex: none; width: 28px; height: 28px; filter: invert(1) hue-rotate(180deg) brightness(1.15); }
-.tool-show > div:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 22px clamp(18px, 2vw, 28px); align-items: start; }
-.tool-show p { grid-column: 1 / -1; }
 .tool-show img { width: 100%; height: auto; }
-.results { display: grid; gap: 18px; }
-.tool-show > .wide:not([hidden]) { grid-template-columns: 1fr; }
-.wide .results { grid-template-columns: 1fr 1fr; }
-.wide .results figure:only-child { grid-column: 1 / -1; }
 .tool-show figcaption { margin-top: 6px; color: #b6c4d3; font-size: calc(.84em * var(--k, 1)); }
-.tools > .cap { max-width: 640px; margin-top: 48px; }
+.fit { display: grid; gap: 22px; margin-top: 20px; }
+.results { display: grid; gap: 18px; }
+
+/* PC에서는 제목, 목록, 설명, 도구 창, 결과가 화면 하나에 다 들어간다. 그림 크기는 남은 높이(cqh)에 맞춘다. */
+@media (min-width: 861px) and (min-height: 560px) {
+  .tools { display: flex; flex-direction: column; height: 100vh; height: 100svh; padding-block: 88px 24px; }
+  .tools .text { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 22px; }
+  .tools h2 { font-size: calc(clamp(28px, min(3vw, 5.4vh), 52px) * var(--kt, 1) * var(--k, 1)); }
+  .tools .text p { margin: 0; }
+  .tool-box { flex: 1; min-height: 0; margin-top: clamp(12px, 2vh, 24px); grid-template-columns: clamp(190px, 15vw, 270px) 1fr; grid-template-rows: 100%; align-items: stretch; }
+  .tool-list { display: flex; flex-direction: column; align-self: start; height: 100%; max-height: 840px; }
+  .tool-list button { flex: 1 1 0; min-height: 0; padding-block: 0; font-size: clamp(14px, 1.9vh, 18px); }
+  .tool-list img { width: auto; height: min(28px, 70%); aspect-ratio: 1; }
+  .tool-show > div:not([hidden]) { display: flex; flex-direction: column; height: 100%; }
+  .tool-show p { font-size: calc(clamp(15px, 2vh, 19px) * var(--k, 1)); line-height: 1.5; }
+  .tool-show .cap { margin-top: 2px; font-size: calc(clamp(13px, 1.7vh, 16px) * var(--k, 1)); }
+  .view { flex: 1; min-height: 0; margin-top: 12px; container-type: size; }
+  .fit { --cap: 30px; --between: clamp(14px, 1.6cqw, 28px); display: flex; align-items: flex-start; gap: var(--between); height: 100%; margin: 0; }
+  .tool-show figcaption { height: 24px; margin-top: 6px; overflow: hidden; font-size: calc(15px * var(--k, 1)); line-height: 24px; white-space: nowrap; text-overflow: ellipsis; }
+  /* 세로로 긴 창: 폭은 창 높이에 맞추고 짧은 창도 같은 폭으로 둔다. */
+  .fit .ui { flex: none; width: min(42cqw, (100cqh - var(--cap)) * min(var(--r), .5177)); }
+  .results { flex: 1; gap: 12px; }
+  .results figure { width: min(100%, (100cqh - 2 * var(--cap) - 12px) / 2 * 1.6); }
+  .one .results figure { width: min(100%, 1040px, (100cqh - var(--cap)) * 1.6); }
+  /* 가로로 넓은 창 */
+  .fit.wide .ui { width: min(68cqw, (100cqh - var(--cap)) * var(--r)); }
+  .fit.wide.one .ui { width: min(58cqw, (100cqh - var(--cap)) * var(--r)); }
+  /* 자리가 옆으로 넓으면 결과 두 장을 나란히 */
+  @container (min-aspect-ratio: 21 / 10) {
+    .fit:not(.wide):not(.one) .results { grid-template-columns: 1fr 1fr; gap: var(--between); }
+    .fit:not(.wide):not(.one) .results figure { width: min(100%, (100cqh - var(--cap)) * 1.6); }
+  }
+}
 
 /* 질문 */
 .faq { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
@@ -103,9 +129,6 @@ figure img { width: 100%; }
 .install .small { margin-top: 12px; color: #d3e4f3; }
 [role="tabpanel"][hidden] { display: none; }
 
-@media (min-width: 861px) and (max-width: 1180px) {
-  .tool-show > div:not([hidden]) { grid-template-columns: 1fr 1fr; }
-}
 @media (max-width: 860px) {
   .half, .faq, .install, .pair { grid-template-columns: 1fr; }
   .cover { min-height: 520px; }
@@ -117,8 +140,7 @@ figure img { width: 100%; }
   .scene img { object-position: 38% 50%; }
   .field img { height: 78vw; }
   .tool-box { grid-template-columns: 1fr; gap: 24px; }
-  .tool-show > div:not([hidden]) { grid-template-columns: 1fr; }
-  .tool-show > div:not(.wide) .ui { order: 1; max-width: 420px; }
+  .fit:not(.wide) .ui { order: 1; max-width: 420px; }
   .tool-list { display: flex; overflow-x: auto; margin-inline: calc(var(--side) * -1); padding-inline: 12px; }
   .tool-list::-webkit-scrollbar { height: 6px; }
   .tool-list::-webkit-scrollbar-track { background: #1b2a3e; }
@@ -128,4 +150,3 @@ figure img { width: 100%; }
   .tool-list button { flex: none; flex-direction: column; justify-content: flex-start; gap: 6px; width: 92px; min-height: 90px; padding: 12px 6px 8px; text-align: center; }
   .tool-list button + button { border-top: 0; border-left: 1px solid #3a4b60; }
 }
-@media (max-width: 560px) { .wide .results { grid-template-columns: 1fr; } }

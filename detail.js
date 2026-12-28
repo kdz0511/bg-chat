@@ -121,9 +121,12 @@ const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 74
     };
     const wide = WIDE_UI.includes(key);
     const figure = (src, width, height, alt, id, cap, className = '') => el('figure', { className }, el('img', { loading: 'lazy', width, height, alt, src: `img/tool/${src}` }), named(`tool-${key}-${id}`, 'figcaption', cap));
-    const panel = el('div', { id: `show-${key}`, className: wide ? 'wide' : '' }, named(`tool-${key}-text`, 'p', text),
-      figure(`${key}-ui.webp`, wide ? 1317 : 673, wide ? 857 : UI_HIGH[key] || 1300, `${name} 창`, 'ui', '도구 창', 'ui'),
+    const broad = wide ? 1317 : 673, high = wide ? 857 : UI_HIGH[key] || 1300;
+    const fit = el('div', { className: `fit${wide ? ' wide' : ''}${shots.length < 2 ? ' one' : ''}` },
+      figure(`${key}-ui.webp`, broad, high, `${name} 창`, 'ui', '도구 창', 'ui'),
       el('div', { className: 'results' }, ...shots.map(([file, cap], k) => figure(`${file}.webp`, 1040, 650, `${name}: ${cap}`, `cap${k + 1}`, cap))));
+    fit.style.setProperty('--r', (broad / high).toFixed(4));
+    const panel = el('div', { id: `show-${key}` }, named(`tool-${key}-text`, 'p', text), el('div', { className: 'view' }, fit));
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
     tabs.push(tab);
@@ -131,6 +134,7 @@ const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 74
   });
   list.append(...tabs);
   show.append(...panels);
+  $('show-clip').querySelector('p').after($('clip-note'));
   pick(0);
 }
 
