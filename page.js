@@ -71,9 +71,9 @@ const TOOLS = [
   ['move', '옮기고 돌리기', '마우스로 끌어서 돌립니다. 바닥이나 벽, 다른 물건 옆에 딱 붙이는 버튼도 있습니다.', [['move-a', '쓰기 전'], ['move-b', '벤치 옮기고 돌림']]],
   ['plan', '평면 그리기', '위에서 내려다본 평면에 문, 창문, 가구를 놓는 창입니다. 교실 같은 방은 기본 배치에 들어 있습니다.', [['grid-a', '만들어진 교실']]],
   ['spray', '흩뿌리고 채우기', '책장 칸을 클릭하면 책이 꽂힙니다. 약병이나 상자로 바꿀 수 있고, 풀이나 돌은 붓처럼 문질러서 바닥에 뿌립니다.', [['spray-a', '빈 책장'], ['spray-b', '칸마다 채운 뒤']]],
-  ['field', '꽃밭과 억새밭', '테두리를 그리면 그 안에 꽃이 심어집니다. 사람이 지나간 길은 꽃밭 위를 끌어서 냅니다.', [['field-a', '쓰기 전'], ['field-b', '코스모스 2,150송이']]],
+  ['field', '식물 심기', '테두리를 그리면 그 안에 꽃이 심어집니다. 꽃 대신 억새나 풀도 되고, 사람이 지나간 길은 그 위를 끌어서 냅니다.', [['field-a', '쓰기 전'], ['field-b', '코스모스 2,150송이']]],
   ['person', '사람 모형', '캐릭터 키로 세워 두고 가구나 문 크기를 확인하는 용도입니다. 머리를 클릭하면 그 사람 눈높이로 보입니다.', [['person-a', '쓰기 전'], ['person-b', '자세 다섯 가지']]],
-  ['smash', '벽 부수기', '금 긋기, 구멍, 조각내기, 폭발이 따로 있습니다. 사진은 조각낸 다음 폭발까지 준 상태입니다.', [['smash-a', '쓰기 전'], ['smash-b', '터뜨린 뒤']]]
+  ['smash', '구멍과 파편', '금 긋기, 구멍, 조각내기, 폭발이 따로 있습니다. 사진은 조각낸 다음 폭발까지 준 상태입니다.', [['smash-a', '쓰기 전'], ['smash-b', '터뜨린 뒤']]]
 ];
 
 /* 정류장 그림의 시간대와 날씨 바꾸기 */
@@ -172,25 +172,4 @@ const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 74
   show.append(...panels);
   $('show-clip').querySelector('p').after($('clip-note'));
   pick(0);
-}
-
-/* 설치: 윈도우와 맥 */
-{
-  const tabs = [$('tab-win'), $('tab-mac')];
-  const pick = tab => tabs.forEach(t => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', on);
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute('aria-controls')).hidden = !on;
-  });
-  tabs.forEach((t, i) => {
-    t.onclick = () => pick(t);
-    t.onkeydown = e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const other = tabs[1 - i];
-      pick(other);
-      other.focus();
-    };
-  });
-  if (/Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2) pick(tabs[1]);
 }

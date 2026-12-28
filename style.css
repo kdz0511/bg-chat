@@ -120,23 +120,27 @@ figure img { width: 100%; }
 .faq details a, .tools .cap a { color: inherit; }
 .help .button { margin-top: 28px; }
 
-/* 설치 */
-.install { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); gap: clamp(32px, 5vw, 88px); align-items: start; background: var(--blue); }
-.os { display: flex; margin-top: 28px; }
-.os button { min-width: 120px; min-height: 52px; border: 1px solid #fff; background: none; color: #fff; font-weight: 700; cursor: pointer; }
-.os button + button { margin-left: -1px; }
-.os button[aria-selected="true"] { background: #fff; color: #0b1524; }
-.install ol { margin: 0 0 36px; padding: 0; list-style: none; counter-reset: step; border-top: 1px solid rgb(255 255 255 / .35); }
-.install li { position: relative; padding: 22px 0 22px 56px; border-bottom: 1px solid rgb(255 255 255 / .35); counter-increment: step; }
-.install li::before { content: counter(step); position: absolute; left: 0; top: 20px; font-weight: 800; font-size: 26px; line-height: 1.4; }
-.install li b, .install li span { display: block; }
-.install li b { font-weight: 700; font-size: calc(clamp(19px, 1.7vw, 25px) * var(--k, 1)); line-height: 1.4; }
-.install li span { margin-top: 4px; color: #d3e4f3; }
-.install .small { margin-top: 12px; color: #d3e4f3; }
+/* 가격 */
+.hero-in .cost { margin: 0 0 20px; }
+.cost b { font-weight: 800; font-size: calc(clamp(28px, 2.6vw, 40px) * var(--k, 1)); letter-spacing: -.03em; }
+.cost span { margin-left: 6px; }
+.soon { background: #d5dfe9; }
+.soon:hover { background: #d5dfe9; }
+.price { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); gap: clamp(32px, 5vw, 88px); align-items: start; background: var(--blue); }
+.price h2 + p { margin-top: 18px; }
+.price .button { margin-top: 28px; }
+.won { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 28px; }
+.won b { font-weight: 800; font-size: calc(clamp(54px, 7vw, 108px) * var(--k, 1)); line-height: 1.1; letter-spacing: -.045em; }
+.won span { font-weight: 700; font-size: calc(clamp(20px, 1.8vw, 26px) * var(--k, 1)); }
+.price dl { margin: 0; border-top: 1px solid rgb(255 255 255 / .35); }
+.price dl div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid rgb(255 255 255 / .35); }
+.price dt { font-weight: 700; }
+.price dd { margin: 0; color: #d3e4f3; }
 [role="tabpanel"][hidden] { display: none; }
 
 @media (max-width: 860px) {
-  .half, .faq, .install { grid-template-columns: 1fr; }
+  .half, .faq, .price { grid-template-columns: 1fr; }
+  .price dl div { grid-template-columns: 1fr; }
   .cover { min-height: 520px; }
   .make .stay { display: block; }
   .make .text { padding: 96px var(--side) 32px; }
