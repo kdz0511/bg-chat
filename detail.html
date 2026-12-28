@@ -28,53 +28,54 @@
   <a class="get" href="#install">받기</a>
 </header>
 
-<header class="hero" id="top" data-s="hero">
-  <img class="hero-bg" src="img/bus-rain.webp" srcset="img/bus-rain-s.webp 1300w, img/bus-rain.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" alt="비 오는 밤, 불이 켜진 버스 정류장" fetchpriority="high">
-  <div class="hero-in">
+<header class="cover hero" id="top" data-s="hero">
+  <img src="img/bus-rain.webp" srcset="img/bus-rain-s.webp 1300w, img/bus-rain.webp 2000w" sizes="(max-width: 640px) 150vw, 100vw" width="2000" height="1136" alt="비 오는 밤, 불이 켜진 버스 정류장" fetchpriority="high">
+  <div>
     <h1 data-e="hero-title">배경 채팅</h1>
     <p data-e="hero-sub">스케치업에서 채팅으로 웹툰 배경 만드는 확장 프로그램</p>
+    <div class="go">
+      <a class="button" href="#install" data-e="hero-get">받기</a>
+      <a class="button line-button" href="#tools" data-e="hero-tools">도구 17개 보기</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-<section id="make" data-s="make">
-  <div class="col">
-    <h2 data-e="make-title">채팅으로 배경 만들기</h2>
-    <p data-e="make-text">스케치업에 채팅창이 뜨는데 거기에 필요한 배경을 적으면 됩니다. 아래 정류장이 이 문장 그대로 보내서 나온 거고 2분 39초 걸렸어요.</p>
-    <blockquote class="sent" data-e="make-sent">한적한 동네 버스 정류장 배경 만들어 줘. 지붕 있는 정류장이랑 벤치, 표지판, 가로등, 나무 두 그루, 뒤에 낮은 담장. 묻지 말고 바로 만들고 장면 하나 저장해 줘.</blockquote>
-    <figure class="cut scene" id="scene"><img src="img/bus-day.webp" srcset="img/bus-day-s.webp 1300w, img/bus-day.webp 2000w" sizes="(max-width: 860px) 100vw, 860px" width="2000" height="1136" loading="lazy" alt="맑은 낮의 버스 정류장. 벤치와 표지판, 가로등, 나무 두 그루가 있고 뒤로 낮은 담장과 벽돌 건물이 보임"></figure>
-    <div class="moods" id="moods" role="group" aria-label="시간대와 날씨"></div>
-    <p class="cap" data-e="make-cap">버튼 누르면 시간대, 날씨가 바뀝니다. 배경은 같은 거예요.</p>
-  </div>
-</section>
-
-<section class="blue" id="pin" data-s="pin">
-  <div class="col">
-    <div class="side">
-      <div>
-        <h2 data-e="pin-title">핀 찍어서 고치기</h2>
-        <p data-e="pin-text">그림에서 고칠 데를 누르고 어떻게 바꿀지 적으면 됩니다.</p>
-        <p data-e="pin-text2">사진은 포장마차 천막을 빨간색으로 바꾸고 의자 하나만 넘어뜨려 달라고 한 건데, 32초 걸렸습니다.</p>
-        <p data-e="pin-text3">별로면 되돌리기 누르면 요청 전으로 돌아가요.</p>
+<section class="make" id="make" data-s="make">
+  <div class="stay">
+    <div class="text">
+      <h2 data-e="make-title">채팅으로 배경 만들기</h2>
+      <p data-e="make-text">스케치업에 채팅창이 뜨는데 거기에 필요한 배경을 적으면 됩니다. 정류장 그림은 이 문장 그대로 보내서 나온 거고 2분 39초 걸렸어요.</p>
+      <blockquote class="sent" data-e="make-sent">한적한 동네 버스 정류장 배경 만들어 줘. 지붕 있는 정류장이랑 벤치, 표지판, 가로등, 나무 두 그루, 뒤에 낮은 담장. 묻지 말고 바로 만들고 장면 하나 저장해 줘.</blockquote>
+    </div>
+    <div class="right">
+      <figure class="scene" id="scene"><img src="img/bus-day.webp" srcset="img/bus-day-s.webp 1300w, img/bus-day.webp 2000w" sizes="(max-width: 860px) 210vw, 80vw" width="2000" height="1136" loading="lazy" alt="맑은 낮의 버스 정류장. 벤치와 표지판, 가로등, 나무 두 그루가 있고 뒤로 낮은 담장과 벽돌 건물이 보임"></figure>
+      <div class="pick">
+        <p class="cap" data-e="make-cap">버튼 누르면 시간대, 날씨가 바뀝니다. 배경은 같은 거예요.</p>
+        <div class="moods" id="moods" role="group" aria-label="시간대와 날씨"></div>
       </div>
-      <div class="cut"><img src="img/ui-pins.webp" width="668" height="1324" loading="lazy" alt="포장마차 그림에 번호 핀 두 개를 꽂고 천막 색을 빨강으로, 이 의자만 넘어뜨리기라고 적은 채팅창"></div>
-      <div class="cut"><img src="img/ui-compare.webp" width="668" height="1324" loading="lazy" alt="고치기 전과 고친 뒤를 반씩 보여 주는 채팅창. 천막이 빨간색으로 바뀜"></div>
     </div>
   </div>
 </section>
 
-<section id="layers" data-s="psd">
-  <div class="col">
+<section class="half pin" id="pin" data-s="pin">
+  <div class="text">
+    <h2 data-e="pin-title">핀 찍어서 고치기</h2>
+    <p data-e="pin-text">그림에서 고칠 데를 누르고 어떻게 바꿀지 적으면 됩니다.</p>
+    <p data-e="pin-text2">사진은 포장마차 천막을 빨간색으로 바꾸고 의자 하나만 넘어뜨려 달라고 한 건데, 32초 걸렸습니다.</p>
+    <p data-e="pin-text3">별로면 되돌리기 누르면 요청 전으로 돌아가요.</p>
+  </div>
+  <div class="shots">
+    <img src="img/ui-pins.webp" width="668" height="1324" loading="lazy" alt="포장마차 그림에 번호 핀 두 개를 꽂고 천막 색을 빨강으로, 이 의자만 넘어뜨리기라고 적은 채팅창">
+    <img src="img/ui-compare.webp" width="668" height="1324" loading="lazy" alt="고치기 전과 고친 뒤를 반씩 보여 주는 채팅창. 천막이 빨간색으로 바뀜">
+  </div>
+</section>
+
+<section class="half" id="layers" data-s="psd">
+  <div class="text">
     <h2 data-e="psd-title">PSD 레이어 분리</h2>
     <p data-e="psd-text">선화, 색, 그림자가 따로 저장돼서 클튜나 포토샵에서 이어서 작업할 수 있습니다. 하나씩 꺼 보세요.</p>
-    <div class="cut stack" id="stack">
-      <img data-layer="color" src="img/alley-color.webp" width="2000" height="1137" loading="lazy" alt="벚꽃이 핀 골목길. 왼쪽은 편의점, 오른쪽은 목욕탕, 가운데로 계단이 올라감">
-      <img data-layer="mood" src="img/alley-mood.webp" width="2000" height="1137" loading="lazy" alt="">
-      <img data-layer="shadow" src="img/alley-shadow.webp" width="2000" height="1137" loading="lazy" alt="">
-      <img data-layer="glow" src="img/alley-glow.webp" width="2000" height="1137" loading="lazy" alt="">
-      <img data-layer="line" src="img/alley-line.webp" width="2000" height="1137" loading="lazy" alt="">
-    </div>
     <div class="layers" id="layer-list" role="group" aria-label="레이어 켜고 끄기">
       <label><input type="checkbox" name="line" checked><span>선화</span></label>
       <label><input type="checkbox" name="color" checked><span>색</span></label>
@@ -82,59 +83,69 @@
       <label><input type="checkbox" name="mood" checked><span>시간대 색</span></label>
       <label><input type="checkbox" name="glow" checked><span>햇빛</span></label>
     </div>
-    <p class="cap" data-e="psd-cap">실제 PSD에는 하늘, 공기, 조명, 비, 눈 레이어도 따로 있습니다.</p>
   </div>
+  <figure>
+    <div class="stack" id="stack">
+      <img data-layer="color" src="img/alley-color.webp" width="2000" height="1137" loading="lazy" alt="벚꽃이 핀 골목길. 왼쪽은 편의점, 오른쪽은 목욕탕, 가운데로 계단이 올라감">
+      <img data-layer="mood" src="img/alley-mood.webp" width="2000" height="1137" loading="lazy" alt="">
+      <img data-layer="shadow" src="img/alley-shadow.webp" width="2000" height="1137" loading="lazy" alt="">
+      <img data-layer="glow" src="img/alley-glow.webp" width="2000" height="1137" loading="lazy" alt="">
+      <img data-layer="line" src="img/alley-line.webp" width="2000" height="1137" loading="lazy" alt="">
+    </div>
+    <figcaption class="cap" data-e="psd-cap">실제 PSD에는 하늘, 공기, 조명, 비, 눈 레이어도 따로 있습니다.</figcaption>
+  </figure>
 </section>
 
-<section class="full" id="pocha" data-s="pocha">
+<section class="cover" id="pocha" data-s="pocha">
   <img src="img/pocha.webp" width="1400" height="720" loading="lazy" alt="밤 골목의 주황색 포장마차. 간판에 골목 포장마차라고 적혀 있고 앞에 의자와 테이블, 위에 전구 줄이 있음">
-  <p class="cap" data-e="pocha-cap">채팅으로 만든 포장마차. 간판 이름은 안 적어 줬는데 AI가 지어서 넣은 거</p>
+  <div><p data-e="pocha-cap">채팅으로 만든 포장마차. 간판 이름은 안 적어 줬는데 AI가 지어서 넣은 거</p></div>
 </section>
 
-<section class="pale" id="grade" data-s="grade">
-  <div class="col">
+<section id="grade" data-s="grade">
+  <div class="text">
     <h2 data-e="grade-title">시간대, 날씨 보정</h2>
     <p data-e="grade-text">새벽, 노을 이런 걸 고르면 하늘이랑 그림자, 불빛까지 같이 바뀝니다. 해 방향하고 선 굵기도 여기서 조절해요.</p>
-    <figure class="cut"><img src="img/ui-grade-3.webp" width="1317" height="859" loading="lazy" alt="보정 창. 가운데에 새벽빛 산속 누각, 아래에 시간대 여섯 개, 오른쪽에 햇빛과 그림자 조절이 있음"></figure>
   </div>
+  <figure class="wide-shot"><img src="img/ui-grade-3.webp" width="1317" height="859" loading="lazy" alt="보정 창. 가운데에 새벽빛 산속 누각, 아래에 시간대 여섯 개, 오른쪽에 햇빛과 그림자 조절이 있음"></figure>
 </section>
 
-<section class="nature" id="nature" data-s="nature">
-  <div class="col">
+<section class="cover" id="nature" data-s="nature">
+  <img src="img/pavilion.webp" srcset="img/pavilion-s.webp 1300w, img/pavilion.webp 2000w" sizes="(max-width: 860px) 190vw, 100vw" loading="lazy" width="2000" height="1042" alt="노을 진 산속. 풀밭 언덕에서 구름다리를 건너면 절벽 위에 기둥을 세워 지은 누각이 있음">
+  <div class="text">
     <h2 data-e="nature-title">자연물, 동양풍 소재</h2>
     <p data-e="nature-text">소나무, 바위, 절벽, 폭포, 꽃밭, 누각, 정자, 구름다리는 기본으로 들어 있어서 따로 안 받아도 됩니다.</p>
   </div>
-  <div class="strip">
-    <img src="img/pavilion.webp" srcset="img/pavilion-s.webp 1300w, img/pavilion.webp 2000w" sizes="100vw" loading="lazy" width="2000" height="1042" alt="노을 진 산속. 풀밭 언덕에서 구름다리를 건너면 절벽 위에 기둥을 세워 지은 누각이 있음">
-    <img src="img/nature-c.webp" loading="lazy" width="1300" height="917" alt="산을 배경으로 코스모스가 핀 들판">
-  </div>
+</section>
+<section class="field" data-s="field">
+  <img src="img/nature-c.webp" loading="lazy" width="1300" height="917" alt="산을 배경으로 코스모스가 핀 들판">
 </section>
 
 <section id="plan" data-s="plan">
-  <div class="col">
+  <div class="text">
     <h2 data-e="plan-title">평면도로 방 만들기</h2>
     <p data-e="plan-text">방 크기 넣고 가구 놓으면 스케치업에 그대로 만들어집니다. AI 안 쓰는 기능이라 구독 사용량은 안 줄어요.</p>
-    <figure class="cut"><img src="img/ui-plan.webp" loading="lazy" width="1314" height="859" alt="평면 그리기 창. 가로 9m, 세로 7.4m 교실에 책상이 줄지어 놓여 있음"></figure>
-    <figure class="cut next"><img src="img/room.webp" loading="lazy" width="1600" height="869" alt="같은 평면으로 만들어진 교실. 노을빛이 들고 천장 조명이 켜져 있음"></figure>
-    <p class="cap" data-e="plan-cap">위 평면도로 만든 교실</p>
+  </div>
+  <div class="pair">
+    <figure><img src="img/ui-plan.webp" loading="lazy" width="1314" height="859" alt="평면 그리기 창. 가로 9m, 세로 7.4m 교실에 책상이 줄지어 놓여 있음"></figure>
+    <figure><img src="img/room.webp" loading="lazy" width="1600" height="869" alt="같은 평면으로 만들어진 교실. 노을빛이 들고 천장 조명이 켜져 있음"><figcaption class="cap" data-e="plan-cap">평면도로 만든 교실</figcaption></figure>
   </div>
 </section>
 
-<section class="tools pale" id="tools" data-s="tools">
-  <div class="col">
+<section class="tools" id="tools" data-s="tools">
+  <div class="text">
     <h2 data-e="tools-title">AI 안 쓰는 도구 17개</h2>
     <p data-e="tools-text">인터넷 끊겨도 됩니다.</p>
-    <div class="tool-box">
-      <div class="tool-list" id="tool-list" role="tablist" aria-label="도구"></div>
-      <div class="tool-show" id="tool-show"></div>
-    </div>
-    <p class="cap" data-e="tools-clip">클튜로 보내기는 3D 파일로 저장해서 캔버스에 끌어다 놓는 방식입니다. 물체별로 나뉘어 있고, 실제 클튜에서 여는 건 아직 테스트 전이에요.</p>
   </div>
+  <div class="tool-box">
+    <div class="tool-list" id="tool-list" role="tablist" aria-label="도구"></div>
+    <div class="tool-show" id="tool-show"></div>
+  </div>
+  <p class="cap" data-e="tools-clip">클튜로 보내기는 3D 파일로 저장해서 캔버스에 끌어다 놓는 방식입니다. 물체별로 나뉘어 있고, 실제 클튜에서 여는 건 아직 테스트 전이에요.</p>
 </section>
 
 <section class="faq" id="faq" data-s="faq">
-  <div class="col">
-    <h2 data-e="faq-title">자주 묻는 질문</h2>
+  <h2 data-e="faq-title">자주 묻는 질문</h2>
+  <div>
     <details open><summary data-e="q1">돈 드나요?</summary><p data-e="a1">확장은 무료입니다. Claude나 ChatGPT 유료 구독은 있어야 하고 쓰는 만큼 본인 계정 사용량에서 빠져요.</p></details>
     <details><summary data-e="q2">스케치업 할 줄 모르는데 되나요?</summary><p data-e="a2">채팅으로 만들고 고치는 거라 됩니다. 화면 돌려 보는 것 정도는 알아야 해요.</p></details>
     <details><summary data-e="q3">스케치업 몇 버전부터 되나요?</summary><p data-e="a3">2017부터요. 2017하고 2027은 직접 깔아서 확인했고 그 사이 버전은 아직 못 해봤습니다. 2016 이하랑 웹, 아이패드는 안 됩니다.</p></details>
@@ -146,13 +157,15 @@
   </div>
 </section>
 
-<section class="install pale" id="install" data-s="install">
-  <div class="col">
+<section class="install" id="install" data-s="install">
+  <div>
     <h2 data-e="install-title">설치 방법</h2>
     <div class="os" role="tablist" aria-label="운영체제">
       <button type="button" role="tab" id="tab-win" aria-controls="win" aria-selected="true">윈도우</button>
       <button type="button" role="tab" id="tab-mac" aria-controls="mac" aria-selected="false" tabindex="-1">맥</button>
     </div>
+  </div>
+  <div>
     <div role="tabpanel" id="win" aria-labelledby="tab-win">
       <ol>
         <li><b data-e="win-1-t">압축 풀기</b><span data-e="win-1">받은 파일 우클릭해서 압축부터 풀어 주세요.</span></li>
@@ -179,16 +192,9 @@
 </main>
 
 <footer data-s="footer">
-  <div class="col">
-    <p><span data-e="foot-by">만든 사람 KDZ</span> <a href="https://github.com/kdz0511/bg-chat">깃허브</a></p>
-    <p class="small" data-e="foot-legal">AI 연결에 sketchup-mcp2(Alexander Zinin, MIT 라이선스)를 썼고 글꼴은 Pretendard(SIL OFL)입니다. SketchUp은 Trimble, Claude는 Anthropic, ChatGPT는 OpenAI, CLIP STUDIO PAINT는 CELSYS의 상표이고 이 확장은 각 회사와 관련 없습니다.</p>
-  </div>
+  <p><span data-e="foot-by">만든 사람 KDZ</span> <a href="https://github.com/kdz0511/bg-chat">깃허브</a></p>
+  <p class="small" data-e="foot-legal">AI 연결에 sketchup-mcp2(Alexander Zinin, MIT 라이선스)를 썼고 글꼴은 Pretendard(SIL OFL)입니다. SketchUp은 Trimble, Claude는 Anthropic, ChatGPT는 OpenAI, CLIP STUDIO PAINT는 CELSYS의 상표이고 이 확장은 각 회사와 관련 없습니다.</p>
 </footer>
-
-<div class="buy" id="buy">
-  <p><b data-e="buy-name">배경 채팅</b><span data-e="buy-info">무료, 스케치업 2017 이상</span></p>
-  <a class="button" id="buy-get" href="download/bg-chat-windows.zip" download data-get>윈도우용 받기</a>
-</div>
 <p class="toast" id="get-said" role="status" hidden></p>
 <script src="common.js"></script>
 <script src="detail.js"></script>

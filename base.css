@@ -9,9 +9,9 @@
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: #fff; color: var(--ink);
+  margin: 0; background: #0b1524; color: #fff;
   font-family: var(--font); font-weight: 500; font-size: calc(19px * var(--kb, 1)); line-height: 1.75;
-  text-align: center; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip;
+  text-align: left; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip;
 }
 :where([data-e]) { font-size: calc(1em * var(--k, 1)); }
 h1, h2, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
@@ -21,10 +21,29 @@ button, input { font: inherit; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 9; padding: 8px 14px; background: #fff; }
 
-.toast { position: fixed; left: 50%; bottom: 92px; z-index: 5; width: max-content; max-width: 92vw; transform: translateX(-50%); padding: 10px 20px; background: var(--ink); color: #fff; font-size: 16px; }
+.toast { position: fixed; left: 50%; bottom: 32px; z-index: 7; width: max-content; max-width: 92vw; transform: translateX(-50%); padding: 10px 20px; background: #fff; color: var(--ink); font-size: 16px; }
 /* 편집 화면에서 숨긴 것 */
 body:not(.editing) [data-hide] { display: none !important; }
 .toast[hidden] { display: none; }
+
+/* 제목, 버튼, 고르는 줄, 맨 아래 */
+h1, h2 { font-weight: 800; letter-spacing: -.035em; }
+h1 { font-size: calc(clamp(42px, 6.6vw, 104px) * var(--kt, 1) * var(--k, 1)); line-height: 1.12; }
+h2 { font-size: calc(clamp(34px, 4.6vw, 72px) * var(--kt, 1) * var(--k, 1)); line-height: 1.18; }
+section, footer { --side: clamp(18px, 4vw, 64px); padding-inline: var(--side); }
+.small { font-size: calc(.82em * var(--k, 1)); color: #a9b9ca; }
+.small a { color: inherit; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 6px 32px; background: #fff; color: #0b1524; font-weight: 700; font-size: calc(18px * var(--k, 1)); line-height: 1.2; text-decoration: none; }
+.button:hover { background: #9cccf5; }
+.line-button { background: none; color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.line-button:hover { background: #fff; color: #0b1524; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; }
+.moods button { flex: 1; min-height: 52px; margin-top: -1px; padding: 0; border: 0; border-top: 3px solid transparent; background: none; color: #d5dfe9; font-weight: 600; text-align: left; cursor: pointer; }
+.moods button:hover { color: #fff; }
+.moods button[aria-pressed="true"] { border-top-color: #fff; color: #fff; font-weight: 800; }
+footer { padding-block: 40px 56px; font-size: 16px; }
+footer a { margin-left: 12px; color: inherit; }
+footer .small { max-width: 900px; margin-top: 10px; }
 
 /* 위쪽 메뉴 */
 .top { position: fixed; inset: 0 0 auto; z-index: 6; display: flex; align-items: center; gap: 36px; height: 68px; padding-inline: clamp(18px, 4vw, 64px); color: #fff; font-size: 16px; line-height: 1.4; transition: background-color .25s; }
@@ -36,3 +55,4 @@ body:not(.editing) [data-hide] { display: none !important; }
 .top .get:hover { background: #9cccf5; color: #0b1524; }
 @media (max-width: 640px) { .top { gap: 18px; height: 58px; font-size: 15px; } .top .wide-only { display: none; } .top .logo { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 760px) { body { font-size: calc(17px * var(--kb, 1)); } .moods button { font-size: 16px; } }

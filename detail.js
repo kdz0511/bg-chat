@@ -40,7 +40,7 @@ const BUS = key => `img/bus-${key}-s.webp 1300w, img/bus-${key}.webp 2000w`;
     if (key === now) return;
     now = key;
     box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === key));
-    const next = el('img', { sizes: '(max-width: 860px) 100vw, 860px', srcset: BUS(key), src: `img/bus-${key}.webp`, alt, className: 'in' });
+    const next = el('img', { sizes: '(max-width: 860px) 210vw, 80vw', srcset: BUS(key), src: `img/bus-${key}.webp`, alt, className: 'in' });
     try { await next.decode(); } catch { /* 못 읽어도 그대로 보여 준다 */ }
     if (now !== key) return;
     const old = [...scene.children];
@@ -49,7 +49,7 @@ const BUS = key => `img/bus-${key}-s.webp 1300w, img/bus-${key}.webp 2000w`;
   };
   /* 누르기 전에 받아 둔다. */
   const got = { day: true };
-  const ready = key => { if (got[key]) return; got[key] = el('img', { sizes: '(max-width: 860px) 100vw, 860px', srcset: BUS(key), src: `img/bus-${key}.webp` }); };
+  const ready = key => { if (got[key]) return; got[key] = el('img', { sizes: '(max-width: 860px) 210vw, 80vw', srcset: BUS(key), src: `img/bus-${key}.webp` }); };
   ahead(() => MOODS.forEach(([key]) => ready(key)));
   box.append(...MOODS.map(([key, name, alt]) => {
     const b = el('button', { type: 'button', value: key, textContent: name });
@@ -58,6 +58,32 @@ const BUS = key => `img/bus-${key}-s.webp 1300w, img/bus-${key}.webp 2000w`;
     b.onpointerenter = () => ready(key);
     return b;
   }));
+}
+
+/* 넓은 화면에서는 스크롤에 맞춰 요청 글을 켜고 그림을 올린다. */
+{
+  const make = $('make'), sent = make.querySelector('.sent'), right = make.querySelector('.right');
+  const roomy = matchMedia('(min-width: 861px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  let asked = false;
+  /* 편집 화면에서 글을 고치면 다시 나눈다. */
+  const words = () => {
+    if (!sent.querySelector('i')) sent.replaceChildren(...sent.textContent.trim().split(/(\s+)/).map(w => w.trim() ? el('i', { textContent: w }) : ' '));
+    return [...sent.children];
+  };
+  const draw = () => {
+    asked = false;
+    const pinned = roomy.matches && !document.body.classList.contains('editing');
+    make.classList.toggle('pinned', pinned);
+    const box = make.getBoundingClientRect(), p = pinned ? Math.min(1, Math.max(0, (innerHeight * .45 - box.top) / Math.max(1, box.height - innerHeight * .55))) : 1;
+    const list = words(), lit = Math.ceil(list.length * Math.min(1, .1 + p / .36));
+    list.forEach((w, i) => w.classList.toggle('on', i < lit));
+    const up = Math.min(1, Math.max(0, (p - .3) / .4));
+    right.style.setProperty('--up', (1 - (1 - up) ** 2).toFixed(4));
+  };
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  draw();
 }
 
 /* PSD 레이어 켜고 끄기 */
@@ -72,7 +98,7 @@ const BUS = key => `img/bus-${key}-s.webp 1300w, img/bus-${key}.webp 2000w`;
 /* 채팅창 안에서 열리는 도구는 창이 세로로 길고, 아래 다섯 개는 큰 창이 따로 뜬다. 숫자는 창 그림의 높이 */
 const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 740, mirror: 434, hide: 1284, here: 1224, person: 1216 };
 
-/* 도구: 왼쪽에서 고르면 오른쪽에 도구 창과 결과가 보인다.  */
+/* 도구: 왼쪽에서 고르면 오른쪽에 도구 창과 결과가 보인다. */
 {
   const list = $('tool-list'), show = $('tool-show'), across = matchMedia('(max-width: 860px)');
   const named = (key, tag, textContent, className = '') => { const n = el(tag, { textContent, className }); n.dataset.e = key; return n; };
@@ -116,8 +142,6 @@ const WIDE_UI = ['shots', 'grade', 'lens', 'grid', 'plan'], UI_HIGH = { clip: 74
     t.setAttribute('aria-selected', on);
     t.tabIndex = on ? 0 : -1;
     $(t.getAttribute('aria-controls')).hidden = !on;
-    /* 아래에 붙은 버튼도 고른 운영체제에 맞춘다. */
-    if (on) { const mac = t.id === 'tab-mac'; $('buy-get').textContent = mac ? '맥용 받기' : '윈도우용 받기'; $('buy-get').href = mac ? 'download/bg-chat-mac.zip' : 'download/bg-chat-windows.zip'; }
   });
   tabs.forEach((t, i) => {
     t.onclick = () => pick(t);

@@ -1,9 +1,9 @@
 /* 편집 화면. 페이지에서 고친 크기와 색에 영향을 받지 않게 값을 따로 적는다. */
-.ed-open { position: fixed; right: 16px; bottom: 92px; z-index: 20; min-height: 44px; padding: 0 20px; border: 1px solid #1e2327; background: #fff; color: #1e2327; font: 700 15px "Pretendard", sans-serif; cursor: pointer; }
+.ed-open { position: fixed; right: 16px; bottom: 24px; z-index: 20; min-height: 44px; padding: 0 20px; border: 1px solid #1e2327; background: #fff; color: #1e2327; font: 700 15px "Pretendard", sans-serif; cursor: pointer; }
 .ed-open[hidden], .ed[hidden], .ed-frame[hidden] { display: none; }
 .ed { position: fixed; inset: 0 0 0 auto; z-index: 21; display: flex; flex-direction: column; width: 340px; border-left: 1px solid #1e2327; background: #fff; color: #1e2327; font: 500 14px/1.5 "Pretendard", "Malgun Gothic", sans-serif; text-align: left; }
 body.editing { width: calc(100% - 340px); }
-body.editing .buy, body.editing .top { right: 340px; }
+body.editing .top { right: 340px; }
 body.editing [data-e], body.editing [data-s] { cursor: pointer; }
 body.editing [data-e]:hover { outline: 2px dashed #f0a63c; outline-offset: 3px; }
 body.editing [data-hide] { opacity: .3; }
@@ -43,5 +43,4 @@ body.editing [data-hide] { opacity: .3; }
 @media (max-width: 760px) {
   .ed { inset: auto 0 0; width: 100%; height: 46vh; border-left: 0; border-top: 1px solid #1e2327; }
   body.editing { width: 100%; padding-bottom: 46vh; }
-  body.editing .buy { display: none; }
 }
