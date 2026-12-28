@@ -13,7 +13,7 @@
 <link rel="preload" href="font/Pretendard-ExtraBold-site.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/Pretendard-Medium-site.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="font.css?v=37e7090c">
-<link rel="stylesheet" href="base.css?v=f0705139">
+<link rel="stylesheet" href="base.css?v=c321ea57">
 <link rel="stylesheet" href="style.css?v=5fabfe3a">
 </head>
 <body>
@@ -25,7 +25,7 @@
   <a href="detail.html">상세페이지</a>
   <a class="wide-only" href="detail.html#install">설치 방법</a>
   <a class="wide-only" href="detail.html#faq">질문</a>
-  <a class="get" href="#install">받기</a>
+  <a class="get" id="top-get" href="#install">받기</a>
 </header>
 
 <header class="cover hero" id="top" data-s="hero">
@@ -34,9 +34,10 @@
     <h1 data-e="hero-title">배경 채팅</h1>
     <p data-e="hero-sub">스케치업에서 채팅으로 웹툰 배경 만드는 확장 프로그램</p>
     <div class="go">
-      <a class="button" href="#install" data-e="hero-get">받기</a>
-      <a class="button line-button" href="#tools" data-e="hero-tools">도구 17개 보기</a>
+      <a class="button" href="download/bg-chat-windows.zip" download data-get data-e="hero-win">윈도우용 받기</a>
+      <a class="button line-button" href="download/bg-chat-mac.zip" download data-get data-e="hero-mac">맥용 받기</a>
     </div>
+    <p class="small">버전 <span data-version></span>, <span data-size="bg-chat-windows.zip"></span>. <a href="#install">설치 방법</a></p>
   </div>
 </header>
 
@@ -196,7 +197,7 @@
   <p class="small" data-e="foot-legal">AI 연결에 sketchup-mcp2(Alexander Zinin, MIT 라이선스)를 썼고 글꼴은 Pretendard(SIL OFL)입니다. SketchUp은 Trimble, Claude는 Anthropic, ChatGPT는 OpenAI, CLIP STUDIO PAINT는 CELSYS의 상표이고 이 확장은 각 회사와 관련 없습니다.</p>
 </footer>
 <p class="toast" id="get-said" role="status" hidden></p>
-<script src="common.js?v=7fc5f5d0"></script>
+<script src="common.js?v=b822a661"></script>
 <script src="detail.js?v=8d04535f"></script>
 <script src="edits.js?v=5eeaf8f8"></script>
 </body>

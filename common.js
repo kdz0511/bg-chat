@@ -45,6 +45,21 @@ const ahead = (() => {
   return f => later.push(f);
 })();
 
+/* 맨 위 받기 버튼은 쓰는 컴퓨터에 맞는 파일을 바로 내려받는다. 폰에서는 설치할 수 없어서 받기 안내로 보낸다. */
+if (!/Android|iPhone|iPad|Mobi/.test(navigator.userAgent) && !(/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) {
+  const mac = /Mac/.test(navigator.platform), top = $('top-get');
+  top.href = `download/bg-chat-${mac ? 'mac' : 'windows'}.zip`;
+  top.download = '';
+  top.dataset.get = '';
+  top.setAttribute('aria-label', mac ? '맥용 받기' : '윈도우용 받기');
+  if (mac) {
+    const [win, own] = document.querySelectorAll('.hero [data-get]');
+    win.before(own);
+    own.classList.remove('line-button');
+    win.classList.add('line-button');
+  }
+}
+
 /* 다운로드. 보통은 링크가 그대로 파일을 내려받는다.
    claude.ai 미리보기 안에서는 링크 다운로드가 막혀 있어서 그쪽 저장 기능을 쓴다. */
 if (window.claude && typeof window.claude.use === 'function') {
