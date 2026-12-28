@@ -12,9 +12,9 @@
 <link rel="icon" href="icon/app.svg" type="image/svg+xml">
 <link rel="preload" href="font/Pretendard-ExtraBold-site.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/Pretendard-Medium-site.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="font.css?v=d7831077">
+<link rel="stylesheet" href="font.css?v=c89dad79">
 <link rel="stylesheet" href="base.css?v=c321ea57">
-<link rel="stylesheet" href="style.css?v=16df03cd">
+<link rel="stylesheet" href="style.css?v=0360b3eb">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -105,7 +105,7 @@
     <div class="tool-list" id="tool-list" role="tablist" aria-label="도구"></div>
     <div class="tool-show" id="tool-show"></div>
   </div>
-  <p class="cap" id="clip-note" data-e="tools-clip">실제 클튜에서 열어 보는 테스트는 아직 못 했습니다. 문제가 있으면 알려 주세요.</p>
+  <p class="cap" id="clip-note" data-e="tools-clip">실제 클튜에서 열어 보는 테스트는 아직 못 했습니다. 문제가 있으면 <a href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">오픈채팅</a>으로 알려 주세요.</p>
 </section>
 
 <section class="faq" id="faq" data-s="faq">
@@ -114,7 +114,7 @@
     <details open><summary data-e="q1">무료인가요?</summary><p data-e="a1">프로그램은 무료입니다. 대신 Claude나 ChatGPT 유료 구독이 있어야 하고, 사용량은 본인 계정에서 나갑니다.</p></details>
     <details><summary data-e="q2">스케치업을 못 다뤄도 되나요?</summary><p data-e="a2">만들고 고치는 건 채팅으로 해서 모델링은 몰라도 됩니다. 마우스로 화면 돌리는 정도만 익혀 두세요.</p></details>
     <details><summary data-e="q3">지원하는 스케치업 버전은요?</summary><p data-e="a3">2017 이상입니다. 제가 직접 확인한 건 2017이랑 2027 두 버전이고 그 사이는 아직 확인을 못 했습니다. 웹이나 아이패드용 스케치업에서는 안 됩니다.</p></details>
-    <details><summary data-e="q4">맥에서도 되나요?</summary><p data-e="a4">인텔, M칩 둘 다 되도록 만들어서 올려놨는데 실제 맥에서 돌려 보지는 못했습니다. 써 보시고 안 되면 알려 주세요.</p></details>
+    <details><summary data-e="q4">맥에서도 되나요?</summary><p data-e="a4">인텔, M칩 둘 다 되도록 만들어서 올려놨는데 실제 맥에서 돌려 보지는 못했습니다. 써 보시고 안 되면 <a href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">오픈채팅</a>으로 알려 주세요.</p></details>
     <details><summary data-e="q5">컴퓨터에 문제가 생길 수도 있나요?</summary><p data-e="a5">AI가 쓴 루비 코드를 스케치업이 실행하는 구조라, 컴퓨터에 있는 다른 파일도 바꿀 수 있습니다. 처음 설정할 때 허용할지 물어보니 확인하고 켜 주세요. AI가 작업하는 동안에는 3분마다 복사본을 남기는데, 한 번도 저장하지 않은 모델은 복사본이 안 남습니다. 먼저 저장해 두고 쓰는 걸 권합니다.</p></details>
     <details><summary data-e="q6">대화 내용은 어디로 가나요?</summary><p data-e="a6">기록은 본인 컴퓨터에 저장됩니다. 요청을 보낼 때 대화와 그림이 Claude나 ChatGPT로 넘어가고, 제작자한테 오는 건 없습니다.</p></details>
     <details><summary data-e="q7">참고 사진도 넣을 수 있나요?</summary><p data-e="a7">채팅창에 끌어다 놓고 구도, 색감 중에 뭘 참고할지 고릅니다. 다른 사람 그림이나 실제 상표를 그대로 베끼는 용도로는 쓰지 말아 주세요.</p></details>
@@ -139,7 +139,7 @@
         <li><b data-e="win-4-t">로그인</b><span data-e="win-4">처음 한 번만 합니다. 채팅창 안내를 따라 Claude나 ChatGPT 계정으로 로그인하세요.</span></li>
       </ol>
       <a class="button" href="download/bg-chat-windows.zip" download data-get data-e="get-win">윈도우용 받기</a>
-      <p class="small">버전 <span data-version></span>, <span data-size="bg-chat-windows.zip"></span></p>
+      <p class="small">버전 <span data-version></span>, <span data-size="bg-chat-windows.zip"></span>. <a href="#help">설치가 안 될 때</a></p>
     </div>
     <div role="tabpanel" id="mac" aria-labelledby="tab-mac" hidden>
       <ol>
@@ -149,15 +149,31 @@
         <li><b data-e="mac-4-t">로그인</b><span data-e="mac-4">채팅창 안내를 따라 진행합니다. 터미널 창이 뜨면 끝날 때까지 닫지 마세요.</span></li>
       </ol>
       <a class="button" href="download/bg-chat-mac.zip" download data-get data-e="get-mac">맥용 받기</a>
-      <p class="small">버전 <span data-version></span>, <span data-size="bg-chat-mac.zip"></span></p>
+      <p class="small">버전 <span data-version></span>, <span data-size="bg-chat-mac.zip"></span>. <a href="#help">설치가 안 될 때</a></p>
     </div>
+  </div>
+</section>
+
+<section class="faq help" id="help" data-s="help">
+  <div class="text">
+    <h2 data-e="help-title">설치가 안 될 때</h2>
+    <p data-e="help-text">화면에 뜬 문구를 찾아서 눌러 보세요. 여기 없는 오류는 화면 사진을 찍어서 오픈채팅으로 보내 주세요.</p>
+    <a class="button line-button" href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener" data-e="help-chat">오픈채팅 열기</a>
+  </div>
+  <div>
+    <details><summary data-e="h1">스케치업 2017 이상을 찾지 못함</summary><p data-e="ha1">스케치업을 한 번 켰다가 끄고 설치하기.bat을 다시 실행하세요. 2017이 아니라 2021 이상을 찾지 못했다고 나오면 예전 설치 파일입니다. 이 페이지에서 새로 받아야 합니다.</p></details>
+    <details><summary data-e="h2">설치 파일 없음, 압축이 풀리지 않은 상태</summary><p data-e="ha2">압축 파일 안에서 바로 실행하면 나옵니다. 우클릭해서 압축을 전부 푼 다음 풀린 폴더 안에서 실행하세요.</p></details>
+    <details><summary data-e="h3">파일이 다른 프로세스에서 사용되고 있으므로 액세스할 수 없습니다</summary><p data-e="ha3">ChatGPT용 Codex를 설치할 때 나오는 오류입니다. 1.5.1부터는 막혀도 알아서 다시 시도하니 버전이 낮으면 업데이트부터 하세요. 그래도 나오면 검은 창을 닫고 1분쯤 뒤에 설치하기를 다시 누릅니다.</p></details>
+    <details><summary data-e="h4">설치하기.bat이 안 열림</summary><p data-e="ha4">압축을 푼 폴더에서 files 폴더로 들어가면 bg_chat.rbz가 있습니다. 스케치업 확장 관리자에서 확장 설치를 누르고 그 파일을 고르면 똑같이 설치됩니다.</p></details>
+    <details><summary data-e="h5">설치는 끝났는데 아이콘이 없음</summary><p data-e="ha5">확장 메뉴에 배경 채팅이 있는지 보세요. 거기에도 없으면 스케치업 창을 전부 닫았다가 다시 켭니다.</p></details>
+    <details><summary data-e="h6">AI 연결 실패</summary><p data-e="ha6">스케치업을 껐다가 켠 다음 다시 보내세요. 계속 나오면 채팅창의 설정에서 준비 상태를 열고 빠진 항목이 있는지 확인합니다.</p></details>
   </div>
 </section>
 
 </main>
 
 <footer data-s="footer">
-  <p><span data-e="foot-by">만든 사람 KDZ</span> <a href="https://github.com/kdz0511/bg-chat">깃허브</a></p>
+  <p><span data-e="foot-by">만든 사람 KDZ</span> <a href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">문의 오픈채팅</a> <a href="https://github.com/kdz0511/bg-chat">깃허브</a></p>
   <p class="small" data-e="foot-legal">AI 연결에 sketchup-mcp2(Alexander Zinin, MIT 라이선스)를 썼고 글꼴은 Pretendard(SIL OFL)입니다. SketchUp은 Trimble, Claude는 Anthropic, ChatGPT는 OpenAI, CLIP STUDIO PAINT는 CELSYS의 상표이고 이 확장은 각 회사와 관련 없습니다.</p>
 </footer>
 <p class="toast" id="get-said" role="status" hidden></p>

@@ -117,6 +117,9 @@ figure img { width: 100%; }
 .faq details[open] summary::after { display: none; }
 .faq details p { max-width: 720px; padding-bottom: 26px; color: #d5dfe9; }
 
+.faq details a, .tools .cap a { color: inherit; }
+.help .button { margin-top: 28px; }
+
 /* 설치 */
 .install { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); gap: clamp(32px, 5vw, 88px); align-items: start; background: var(--blue); }
 .os { display: flex; margin-top: 28px; }
