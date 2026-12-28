@@ -125,11 +125,9 @@ figure img { width: 100%; }
 .hero-in .cost { margin: 0 0 20px; }
 .cost b { font-weight: 800; font-size: calc(clamp(28px, 2.6vw, 40px) * var(--k, 1)); letter-spacing: -.03em; }
 .cost span { margin-left: 6px; }
-.soon { background: #d5dfe9; }
-.soon:hover { background: #d5dfe9; }
 .price { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.75fr); gap: clamp(32px, 5vw, 88px); align-items: start; background: var(--blue); }
 .price h2 + p { margin-top: 18px; }
-.price .button { margin-top: 28px; }
+.price .go { margin-top: 28px; }
 .won { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 28px; }
 .won b { font-weight: 800; font-size: calc(clamp(54px, 7vw, 108px) * var(--k, 1)); line-height: 1.1; letter-spacing: -.045em; }
 .won span { font-weight: 700; font-size: calc(clamp(20px, 1.8vw, 26px) * var(--k, 1)); }
@@ -169,3 +167,4 @@ figure img { width: 100%; }
   .long { height: auto; }
   .long .stay { position: relative; }
 }
+@media (max-width: 640px) { .hero .button, .price .go .button { padding-inline: 24px; } }
