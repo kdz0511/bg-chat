@@ -1,6 +1,5 @@
-Copyright (c) 2024 PT& (피티앤), http://www.designptn.com
-Paperlogy (페이퍼로지): 리디자인 이주임, 기획 김도균, 한글 G마켓 산스, 라틴 Montserrat
-이 폴더의 파일은 페이퍼로지에서 필요한 글자만 추려 woff2로 저장한 것입니다.
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
