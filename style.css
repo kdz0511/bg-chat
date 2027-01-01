@@ -11,7 +11,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  font: 450 18px/1.65 "Pretendard Variable", sans-serif;
+  font: 450 18px/1.65 "Pretendard", sans-serif;
   letter-spacing: -.027em;
   word-break: keep-all;
   overflow-wrap: anywhere;

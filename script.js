@@ -2,6 +2,21 @@
 
 const $ = selector => document.querySelector(selector);
 const menu = $('#menu');
+
+// 화면 크기에 맞는 그림만 받는다. src에는 크게 보기에 쓸 원본이 남는다.
+function setPicture(img, src, srcset) {
+  img.srcset = srcset;
+  img.src = src;
+}
+function warm(button, target, src, srcset) {
+  const load = () => {
+    const img = new Image();
+    img.sizes = target.sizes;
+    setPicture(img, src, srcset);
+  };
+  button.addEventListener('pointerenter', load, { once: true });
+  button.addEventListener('focus', load, { once: true });
+}
 const nav = $('#nav');
 
 function toggleMenu(open) {
@@ -96,9 +111,11 @@ updateLayers();
 const pens = $('.samples');
 const paper = $('.pen-grid .zoom img');
 Array.from(pens.children).forEach((button, index) => {
+  const thumb = button.querySelector('img');
+  warm(button, paper, thumb.src, thumb.srcset);
   button.addEventListener('click', () => {
     const sample = button.querySelector('img');
-    paper.src = sample.src;
+    setPicture(paper, sample.src, sample.srcset);
     paper.alt = '교실 예시, ' + button.textContent;
     paper.width = Number(sample.getAttribute('width'));
     paper.height = Number(sample.getAttribute('height'));
@@ -132,8 +149,11 @@ const weather = [
 const weatherButtons = $('.switch');
 weather.forEach(([name, file, alt], index) => {
   const button = iconButton(name);
+  const src = 'img/bus-' + file + '.webp';
+  const srcset = 'img/small/bus-' + file + '-1000.webp 1000w, ' + 'img/small/bus-' + file + '-1440.webp 1440w, ' + src + ' 2000w';
+  warm(button, $('#bus'), src, srcset);
   button.addEventListener('click', () => {
-    $('#bus').src = 'img/bus-' + file + '.webp';
+    setPicture($('#bus'), src, srcset);
     $('#bus').alt = alt;
     markSelected(weatherButtons, index);
   });
@@ -192,7 +212,8 @@ document.addEventListener('click', event => {
   image.src = source.src;
   image.alt = source.alt;
   viewer.replaceChildren(image);
-  scale.hidden = source.naturalWidth > 0 && source.naturalWidth < window.innerWidth * .94;
+  scale.hidden = true;
+  image.onload = () => scale.hidden = image.naturalWidth < window.innerWidth * .94;
   dialog.showModal();
   setScale(false);
 });

@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>배경짓기 | 스케치업 배경을 웹툰용 PSD로</title>
   <meta name="description" content="배경짓기는 스케치업 3D 배경을 선화와 색, 그림자 레이어로 나눠 웹툰 원고용 PSD로 저장하는 확장 프로그램입니다.">
+  <link rel="canonical" href="https://kdz0511.github.io/bg-chat/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kdz0511.github.io/bg-chat/">
+  <meta property="og:title" content="배경짓기">
+  <meta property="og:description" content="스케치업 배경을 웹툰용 PSD로 뽑는 확장 프로그램">
+  <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
   <link rel="icon" href="img/icon/app.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="preload" href="font/Pretendard-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="font.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
@@ -39,8 +45,8 @@
         <p class="compat">윈도우 10(1809) 이상과 스케치업 데스크톱 2017 이상 필요</p>
       </div>
       <div class="compare" style="--split: 35%">
-        <img class="result" src="img/home-full.webp" alt="노을빛이 비치는 골목길과 계단 위 벚나무가 담긴 완성 컷" width="2000" height="1137" fetchpriority="high">
-        <img class="ink" src="img/alley-line.webp" alt="같은 골목길에서 건물과 계단을 선으로만 뽑은 그림" width="2000" height="1137" fetchpriority="high">
+        <img class="result" srcset="img/small/home-full-1000.webp 1000w, img/small/home-full-1440.webp 1440w, img/home-full.webp 2000w" sizes="(max-width: 760px) 100vw, max(56vw, 900px)" src="img/home-full.webp" alt="노을빛이 비치는 골목길과 계단 위 벚나무가 담긴 완성 컷" width="2000" height="1137" fetchpriority="high">
+        <img class="ink" srcset="img/small/alley-paper-1000.webp 1000w, img/small/alley-paper-1440.webp 1440w, img/small/alley-paper-2000.webp 2000w" sizes="(max-width: 760px) 100vw, max(56vw, 900px)" src="img/small/alley-paper-2000.webp" alt="같은 골목길에서 건물과 계단을 선으로만 뽑은 그림" width="2000" height="1137" fetchpriority="high">
         <span class="tag left">선화</span><span class="tag right">완성 컷</span>
         <span class="divider" aria-hidden="true"><i></i></span>
         <input type="range" min="0" max="100" value="35" aria-label="선화와 완성 컷 비교" aria-describedby="how">
@@ -54,13 +60,13 @@
       <div class="section-title">
         <div><h2>PSD 레이어</h2>
           <p>선화와 색, 그림자가 레이어로 나뉩니다. 사람 모형도 따로 저장됩니다.<br>목록에서 레이어를 켜고 꺼 보세요.</p></div>
-        <button class="zoom preview"><img loading="lazy" src="img/tool/shots-ui.webp" width="1317" height="857" alt="누각 장면과 레이어를 선택하는 프로그램 창" >장면 뽑기 창 보기</button>
+        <button class="zoom preview"><img loading="lazy" srcset="img/small/tool-shots-ui-320.webp 320w, img/tool/shots-ui.webp 1317w" sizes="(max-width: 760px) 73px, 124px" src="img/tool/shots-ui.webp" width="1317" height="857" alt="누각 장면과 레이어를 선택하는 프로그램 창" >장면 뽑기 창 보기</button>
       </div>
       <div class="desk">
-        <div class="stack" role="img" aria-label="노을이 진 골목길 레이어 미리보기"><img loading="lazy" src="img/alley-color.webp" width="2000" height="1137" alt="골목길의 바탕색" class="l-color"><img loading="lazy" src="img/alley-mood.webp" width="2000" height="1137" alt="노을이 진 골목의 색감" class="l-mood"><img loading="lazy" src="img/alley-shadow.webp" width="2000" height="1137" alt="건물과 전봇대의 그림자" class="l-shadow"><img loading="lazy" src="img/alley-glow.webp" width="2000" height="1137" alt="골목의 불빛" class="l-glow"><img loading="lazy" src="img/alley-line.webp" width="2000" height="1137" alt="건물과 계단의 윤곽선" class="l-line"><span hidden>표시할 레이어를 선택해 주세요.</span></div>
+        <div class="stack" role="img" aria-label="노을이 진 골목길 레이어 미리보기"><img loading="lazy" srcset="img/small/alley-color-160.webp 160w, img/small/alley-color-1000.webp 1000w, img/small/alley-color-1440.webp 1440w, img/alley-color.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 65vw, 917px" src="img/alley-color.webp" width="2000" height="1137" alt="골목길의 바탕색" class="l-color"><img loading="lazy" srcset="img/small/alley-mood-160.webp 160w, img/small/alley-mood-1000.webp 1000w, img/small/alley-mood-1440.webp 1440w, img/alley-mood.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 65vw, 917px" src="img/alley-mood.webp" width="2000" height="1137" alt="노을이 진 골목의 색감" class="l-mood"><img loading="lazy" srcset="img/small/alley-shadow-160.webp 160w, img/small/alley-shadow-1000.webp 1000w, img/small/alley-shadow-1440.webp 1440w, img/alley-shadow.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 65vw, 917px" src="img/alley-shadow.webp" width="2000" height="1137" alt="건물과 전봇대의 그림자" class="l-shadow"><img loading="lazy" srcset="img/small/alley-glow-160.webp 160w, img/small/alley-glow-1000.webp 1000w, img/small/alley-glow-1440.webp 1440w, img/alley-glow.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 65vw, 917px" src="img/alley-glow.webp" width="2000" height="1137" alt="골목의 불빛" class="l-glow"><img loading="lazy" srcset="img/small/alley-line-160.webp 160w, img/small/alley-line-1000.webp 1000w, img/alley-line.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 65vw, 917px" src="img/alley-line.webp" width="2000" height="1137" alt="건물과 계단의 윤곽선" class="l-line"><span hidden>표시할 레이어를 선택해 주세요.</span></div>
         <div class="panel">
           <div class="panel-head"><strong>골목길</strong><button id="reset">모두 켜기</button></div>
-          <div class="checks" role="group" aria-label="골목길 레이어 표시"><label><input type="checkbox" value="line" checked><img loading="lazy" src="img/alley-line.webp" width="2000" height="1137" alt="건물과 계단의 윤곽선" aria-hidden=true><span>선화</span></label><label><input type="checkbox" value="glow" checked><img loading="lazy" src="img/alley-glow.webp" width="2000" height="1137" alt="골목의 불빛" aria-hidden=true><span>불빛</span></label><label><input type="checkbox" value="shadow" checked><img loading="lazy" src="img/alley-shadow.webp" width="2000" height="1137" alt="건물과 전봇대의 그림자" aria-hidden=true><span>그림자</span></label><label><input type="checkbox" value="mood" checked><img loading="lazy" src="img/alley-mood.webp" width="2000" height="1137" alt="노을이 진 골목의 색감" aria-hidden=true><span>색감</span></label><label><input type="checkbox" value="color" checked><img loading="lazy" src="img/alley-color.webp" width="2000" height="1137" alt="골목길의 바탕색" aria-hidden=true><span>색</span></label></div>
+          <div class="checks" role="group" aria-label="골목길 레이어 표시"><label><input type="checkbox" value="line" checked><img loading="lazy" srcset="img/small/alley-line-160.webp 160w, img/small/alley-line-1000.webp 1000w, img/alley-line.webp 2000w" sizes="74px" src="img/alley-line.webp" width="2000" height="1137" alt="건물과 계단의 윤곽선" aria-hidden=true><span>선화</span></label><label><input type="checkbox" value="glow" checked><img loading="lazy" srcset="img/small/alley-glow-160.webp 160w, img/small/alley-glow-1000.webp 1000w, img/small/alley-glow-1440.webp 1440w, img/alley-glow.webp 2000w" sizes="74px" src="img/alley-glow.webp" width="2000" height="1137" alt="골목의 불빛" aria-hidden=true><span>불빛</span></label><label><input type="checkbox" value="shadow" checked><img loading="lazy" srcset="img/small/alley-shadow-160.webp 160w, img/small/alley-shadow-1000.webp 1000w, img/small/alley-shadow-1440.webp 1440w, img/alley-shadow.webp 2000w" sizes="74px" src="img/alley-shadow.webp" width="2000" height="1137" alt="건물과 전봇대의 그림자" aria-hidden=true><span>그림자</span></label><label><input type="checkbox" value="mood" checked><img loading="lazy" srcset="img/small/alley-mood-160.webp 160w, img/small/alley-mood-1000.webp 1000w, img/small/alley-mood-1440.webp 1440w, img/alley-mood.webp 2000w" sizes="74px" src="img/alley-mood.webp" width="2000" height="1137" alt="노을이 진 골목의 색감" aria-hidden=true><span>색감</span></label><label><input type="checkbox" value="color" checked><img loading="lazy" srcset="img/small/alley-color-160.webp 160w, img/small/alley-color-1000.webp 1000w, img/small/alley-color-1440.webp 1440w, img/alley-color.webp 2000w" sizes="74px" src="img/alley-color.webp" width="2000" height="1137" alt="골목길의 바탕색" aria-hidden=true><span>색</span></label></div>
           <button id="solo">선화만 보기</button>
           <span class="sr" role="status" id="layer-status"></span>
         </div>
@@ -70,35 +76,35 @@
     <section class="tinted" id="pens">
       <div class="wrap unit pen-grid">
         <div><h2>펜 선</h2><p>필압과 흔들림을 조절해 선의 느낌을 바꿉니다. 같은 교실을 네 가지 펜으로 뽑았습니다.</p>
-          <div class="samples" role="group" aria-label="교실 선화와 원본 비교"><button aria-pressed="true"><img loading="lazy" src="img/cut/talk-clean.webp" width="2000" height="1333" alt="깔끔한 펜으로 본 교실" aria-hidden=true>깔끔한 펜</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-line.webp" width="2000" height="1333" alt="힘 있는 펜으로 본 교실" aria-hidden=true>힘 있는 펜</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-hand.webp" width="2000" height="1333" alt="손그림으로 본 교실" aria-hidden=true>손그림</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-pencil.webp" width="2000" height="1333" alt="연필으로 본 교실" aria-hidden=true>연필</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-raw.webp" width="1200" height="800" alt="스케치업 교실 원본" aria-hidden=true>스케치업 화면</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-full.webp" width="2000" height="1333" alt="색을 넣은 컷으로 본 교실" aria-hidden=true>색을 넣은 컷</button></div>
+          <div class="samples" role="group" aria-label="교실 선화와 원본 비교"><button aria-pressed="true"><img loading="lazy" srcset="img/small/cut-talk-clean-480.webp 480w, img/small/cut-talk-clean-1000.webp 1000w, img/small/cut-talk-clean-1440.webp 1440w, img/cut/talk-clean.webp 2000w" sizes="(max-width: 980px) 150px, 215px" src="img/cut/talk-clean.webp" width="2000" height="1333" alt="깔끔한 펜으로 본 교실" aria-hidden=true>깔끔한 펜</button><button aria-pressed="false"><img loading="lazy" srcset="img/small/cut-talk-line-480.webp 480w, img/small/cut-talk-line-1000.webp 1000w, img/small/cut-talk-line-1440.webp 1440w, img/cut/talk-line.webp 2000w" sizes="(max-width: 980px) 150px, 215px" src="img/cut/talk-line.webp" width="2000" height="1333" alt="힘 있는 펜으로 본 교실" aria-hidden=true>힘 있는 펜</button><button aria-pressed="false"><img loading="lazy" srcset="img/small/cut-talk-hand-480.webp 480w, img/small/cut-talk-hand-1000.webp 1000w, img/small/cut-talk-hand-1440.webp 1440w, img/cut/talk-hand.webp 2000w" sizes="(max-width: 980px) 150px, 215px" src="img/cut/talk-hand.webp" width="2000" height="1333" alt="손그림으로 본 교실" aria-hidden=true>손그림</button><button aria-pressed="false"><img loading="lazy" srcset="img/small/cut-talk-pencil-480.webp 480w, img/small/cut-talk-pencil-1000.webp 1000w, img/small/cut-talk-pencil-1440.webp 1440w, img/cut/talk-pencil.webp 2000w" sizes="(max-width: 980px) 150px, 215px" src="img/cut/talk-pencil.webp" width="2000" height="1333" alt="연필으로 본 교실" aria-hidden=true>연필</button><button aria-pressed="false"><img loading="lazy" srcset="img/small/cut-talk-raw-480.webp 480w, img/cut/talk-raw.webp 1200w" sizes="(max-width: 980px) 150px, 215px" src="img/cut/talk-raw.webp" width="1200" height="800" alt="스케치업 교실 원본" aria-hidden=true>스케치업 화면</button><button aria-pressed="false"><img loading="lazy" srcset="img/small/cut-talk-full-480.webp 480w, img/small/cut-talk-full-1000.webp 1000w, img/small/cut-talk-full-1440.webp 1440w, img/cut/talk-full.webp 2000w" sizes="(max-width: 980px) 150px, 215px" src="img/cut/talk-full.webp" width="2000" height="1333" alt="색을 넣은 컷으로 본 교실" aria-hidden=true>색을 넣은 컷</button></div>
         </div>
-        <div aria-live="polite"><button class="zoom"><img loading="lazy" src="img/cut/talk-clean.webp" width="2000" height="1333" alt="깔끔한 펜으로 뽑은 교실 선화" ></button></div>
+        <div aria-live="polite"><button class="zoom"><img loading="lazy" srcset="img/small/cut-talk-clean-480.webp 480w, img/small/cut-talk-clean-1000.webp 1000w, img/small/cut-talk-clean-1440.webp 1440w, img/cut/talk-clean.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 52vw, 720px" src="img/cut/talk-clean.webp" width="2000" height="1333" alt="깔끔한 펜으로 뽑은 교실 선화" ></button></div>
       </div>
     </section>
     <section class="wrap unit people" id="pose">
       <div><h2>사람 모형</h2><p>자세는 24가지입니다. 남녀 네 체형과 어린이 모형이 있습니다.</p>
       <p>손발을 끌어 자세를 바꾸고 얼굴에 캐릭터 이름을 표시할 수 있습니다.</p>
-      <button class="zoom"><img loading="lazy" src="img/cut/talk-full.webp" width="2000" height="1333" alt="교실 안에서 서로 다른 자세를 취한 사람 모형 네 명" ></button></div>
+      <button class="zoom"><img loading="lazy" srcset="img/small/cut-talk-full-480.webp 480w, img/small/cut-talk-full-1000.webp 1000w, img/small/cut-talk-full-1440.webp 1440w, img/cut/talk-full.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 40vw, 546px" src="img/cut/talk-full.webp" width="2000" height="1333" alt="교실 안에서 서로 다른 자세를 취한 사람 모형 네 명" ></button></div>
       <div class="pair"><figure><button class="zoom"><img loading="lazy" src="img/ui/person.webp" width="800" height="1520" alt="체형과 키를 선택하는 프로그램 창" ></button><figcaption>체형 선택</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/ui/pose.webp" width="800" height="1520" alt="자세 24가지가 보이는 프로그램 창" ></button><figcaption>자세 선택</figcaption></figure></div>
     </section>
     <section class="wrap unit ruled" id="crowd">
       <h2>군중 세우기</h2><p>바닥에 영역을 찍으면 그 안을 사람 모형으로 채웁니다. 이 거리에는 46명을 세웠습니다.</p>
-      <div class="crowd-art"><button class="zoom"><img loading="lazy" src="img/cut/street-full.webp" width="2000" height="1417" alt="사람 모형 46명이 서 있는 벽돌 건물 사이의 거리" ></button><button class="zoom"><img loading="lazy" src="img/ui/crowd.webp" width="800" height="1520" alt="군중 세우기에서 인원과 영역을 설정하는 프로그램 창" ></button></div>
+      <div class="crowd-art"><button class="zoom"><img loading="lazy" srcset="img/small/cut-street-full-1000.webp 1000w, img/small/cut-street-full-1440.webp 1440w, img/cut/street-full.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 68vw, 935px" src="img/cut/street-full.webp" width="2000" height="1417" alt="사람 모형 46명이 서 있는 벽돌 건물 사이의 거리" ></button><button class="zoom"><img loading="lazy" src="img/ui/crowd.webp" width="800" height="1520" alt="군중 세우기에서 인원과 영역을 설정하는 프로그램 창" ></button></div>
     </section>
     <section class="tinted" id="lens">
       <div class="wrap unit lens-grid">
         <div><h2>어안렌즈</h2><p>같은 자리에서 방 전체를 세로 컷에 담습니다. 컷 비율은 2:3, 9:16, 1:2를 지원합니다.</p>
           <div class="extra"><button class="zoom"><img loading="lazy" src="img/cut/fish-line.webp" width="1400" height="2100" alt="어안렌즈 2:3 교실 선화" >2:3 선화 보기</button><button class="zoom"><img loading="lazy" src="img/cut/f12-line.webp" width="700" height="1400" alt="어안렌즈 1:2 교실 선화" >1:2 선화 보기</button></div>
         </div>
-        <div class="pair"><figure><button class="zoom"><img loading="lazy" src="img/cut/normal-full.webp" width="900" height="1350" alt="일반 화각으로 촬영한 교실" ></button><figcaption>일반 화각</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/fish-full.webp" width="1400" height="2100" alt="같은 자리에서 어안렌즈로 찍은 교실 전체" ></button><figcaption>어안렌즈 2:3</figcaption></figure></div>
+        <div class="pair"><figure><button class="zoom"><img loading="lazy" srcset="img/small/cut-normal-full-600.webp 600w, img/cut/normal-full.webp 900w" sizes="(max-width: 760px) 44vw, (max-width: 1300px) 28vw, 371px" src="img/cut/normal-full.webp" width="900" height="1350" alt="일반 화각으로 촬영한 교실" ></button><figcaption>일반 화각</figcaption></figure><figure><button class="zoom"><img loading="lazy" srcset="img/small/cut-fish-full-800.webp 800w, img/cut/fish-full.webp 1400w" sizes="(max-width: 760px) 44vw, (max-width: 1300px) 28vw, 371px" src="img/cut/fish-full.webp" width="1400" height="2100" alt="같은 자리에서 어안렌즈로 찍은 교실 전체" ></button><figcaption>어안렌즈 2:3</figcaption></figure></div>
       </div>
     </section>
     <section class="wrap unit" id="wall">
       <div class="section-title">
         <div><h2>구멍과 파편</h2><p>벽에 금을 내거나 구멍을 뚫습니다. 벽을 조각낸 뒤 폭발시켜 파편이 튀는 장면도 만듭니다.</p></div>
-        <button class="zoom preview"><img loading="lazy" src="img/ui/smash.webp" width="800" height="1520" alt="구멍과 파편 도구의 폭발 설정 창" >설정 창 보기</button>
+        <button class="zoom preview"><img loading="lazy" srcset="img/small/ui-smash-240.webp 240w, img/ui/smash.webp 800w" sizes="(max-width: 760px) 73px, 124px" src="img/ui/smash.webp" width="800" height="1520" alt="구멍과 파편 도구의 폭발 설정 창" >설정 창 보기</button>
       </div>
-      <div class="strip"><figure><button class="zoom"><img loading="lazy" src="img/cut/wall.webp" width="900" height="900" alt="구멍을 내기 전의 벽" ></button><figcaption>원래 벽</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/shard.webp" width="900" height="900" alt="벽이 조각나며 금이 간 모습" ></button><figcaption>조각내기</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/hole-raw.webp" width="900" height="900" alt="폭발로 벽에 구멍이 난 스케치업 화면" ></button><figcaption>폭발</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/hole-full.webp" width="2000" height="2000" alt="구멍이 난 벽을 통과하는 사람 모형" ></button><figcaption>완성 컷</figcaption></figure></div>
+      <div class="strip"><figure><button class="zoom"><img loading="lazy" src="img/cut/wall.webp" width="900" height="900" alt="구멍을 내기 전의 벽" ></button><figcaption>원래 벽</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/shard.webp" width="900" height="900" alt="벽이 조각나며 금이 간 모습" ></button><figcaption>조각내기</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/hole-raw.webp" width="900" height="900" alt="폭발로 벽에 구멍이 난 스케치업 화면" ></button><figcaption>폭발</figcaption></figure><figure><button class="zoom"><img loading="lazy" srcset="img/small/cut-hole-full-640.webp 640w, img/cut/hole-full.webp 2000w" sizes="(max-width: 760px) 44vw, 297px" src="img/cut/hole-full.webp" width="2000" height="2000" alt="구멍이 난 벽을 통과하는 사람 모형" ></button><figcaption>완성 컷</figcaption></figure></div>
     </section>
     <section class="wrap workflow ruled" id="workflow" aria-labelledby="process-title">
       <div class="flow-copy">
@@ -113,8 +119,8 @@
         <p class="note">콘티로 장면 잡기에는 Claude나 ChatGPT 유료 구독이 필요합니다.</p>
       </div>
       <div class="manuscripts">
-        <figure><figcaption>시험용 콘티</figcaption><button class="zoom"><img loading="lazy" src="img/cut/conti-in.webp" width="1000" height="2500" alt="교실과 인물을 간단히 그려 놓은 세로 콘티"></button></figure>
-        <figure><figcaption>세로 원고 PSD</figcaption><button class="zoom"><img loading="lazy" src="img/cut/conti-out.webp" width="1400" height="3500" alt="같은 컷 위치에 교실 배경과 사람 모형을 넣은 세로 원고"></button></figure>
+        <figure><figcaption>시험용 콘티</figcaption><button class="zoom"><img loading="lazy" srcset="img/small/cut-conti-in-640.webp 640w, img/cut/conti-in.webp 1000w" sizes="(max-width: 760px) 44vw, (max-width: 1300px) 28vw, 371px" src="img/cut/conti-in.webp" width="1000" height="2500" alt="교실과 인물을 간단히 그려 놓은 세로 콘티"></button></figure>
+        <figure><figcaption>세로 원고 PSD</figcaption><button class="zoom"><img loading="lazy" srcset="img/small/cut-conti-out-640.webp 640w, img/cut/conti-out.webp 1400w" sizes="(max-width: 760px) 44vw, (max-width: 1300px) 28vw, 371px" src="img/cut/conti-out.webp" width="1400" height="3500" alt="같은 컷 위치에 교실 배경과 사람 모형을 넣은 세로 원고"></button></figure>
       </div>
     </section>
 
@@ -125,7 +131,7 @@
           <div class="switch" role="group" aria-label="버스 정류장 시간대와 날씨 선택"></div>
         </div>
         <div class="weather-art" aria-live="polite">
-          <button class="zoom"><img loading="lazy" id="bus" src="img/bus-night.webp" alt="밤에 불이 켜진 버스 정류장" width="2000" height="1136"></button>
+          <button class="zoom"><img loading="lazy" id="bus" srcset="img/small/bus-night-1000.webp 1000w, img/small/bus-night-1440.webp 1440w, img/bus-night.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 68vw, 935px" src="img/bus-night.webp" alt="밤에 불이 켜진 버스 정류장" width="2000" height="1136"></button>
           <button class="zoom"><img loading="lazy" src="img/ui/mood.webp" alt="시간대와 비, 눈을 설정하는 분위기와 선 창" width="800" height="1520"><span>시간대와 날씨 설정 창 보기</span></button>
         </div>
         <p>채팅으로 이 정류장 배경을 만드는 데 2분 39초가 걸렸습니다.</p>
