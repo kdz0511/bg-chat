@@ -45,6 +45,36 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('header')) toggleMenu(false);
 });
 
+// Show the drag gesture once. Never change the actual slider value.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const cues = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting || entry.intersectionRatio < 0.36) continue;
+    const scene = entry.target;
+    cues.unobserve(scene);
+    if (!reduceMotion.matches && !scene.matches(':focus-within, .used')) {
+      scene.classList.add('demonstrate');
+    }
+  }
+}, { threshold: 0.36 });
+
+document.querySelectorAll('.compare, .pin-scene').forEach(scene => {
+  const stop = () => {
+    cues.unobserve(scene);
+    scene.classList.remove('demonstrate');
+    scene.classList.add('used');
+  };
+  const controls = scene.closest('.class-demo') || scene;
+  for (const type of ['pointerdown', 'focusin', 'input']) {
+    controls.addEventListener(type, stop, { once:true, capture:true });
+  }
+  scene.addEventListener('animationend', event => {
+    if (event.animationName === 'compare-hint' || (event.animationName === 'pin-pulse' && event.target.matches('span:last-child'))) stop();
+  });
+  if (!reduceMotion.matches) cues.observe(scene);
+  reduceMotion.addEventListener('change', stop, { once:true });
+});
+
 // Keep each comparison independent, including its keyboard and touch controls.
 document.querySelectorAll('.compare').forEach(compare => {
   const slider = compare.querySelector('input');
@@ -135,8 +165,13 @@ updateLayers();
 
 function showDialogue(id, [emoji, text]) {
   const balloon = $(id);
+  if (balloon.querySelector('p').textContent === text) return;
   balloon.querySelector('span').textContent = emoji;
   balloon.querySelector('p').textContent = text;
+  if (reduceMotion.matches) return;
+  balloon.classList.remove('react');
+  void balloon.offsetWidth;
+  balloon.classList.add('react');
 }
 
 const penLines = {

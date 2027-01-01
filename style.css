@@ -655,3 +655,38 @@ nav { gap:clamp(16px,2.05vw,36px); }
   #tool-dialogue { margin-bottom:13px; }
   #tool-text { min-height:0; }
 }
+
+/* Comparison hint and interaction feedback */
+@media (prefers-reduced-motion: no-preference) {
+  .compare.demonstrate .divider,
+  .compare.demonstrate .ink {
+    animation:compare-hint 1.65s ease-in-out .45s;
+  }
+  .compare.demonstrate .ink { animation-name:ink-hint; }
+  @keyframes compare-hint {
+    0%,100% { left:var(--split); }
+    40% { left:calc(var(--split) + 14%); }
+    75% { left:calc(var(--split) - 4%); }
+  }
+  @keyframes ink-hint {
+    0%,100% { clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+    40% { clip-path:inset(0 calc(86% - var(--split)) 0 0); }
+    75% { clip-path:inset(0 calc(104% - var(--split)) 0 0); }
+  }
+  .line.react > span { animation:emoji-tilt .36s ease-out; }
+  .line.react > p { animation:bubble-pop .26s ease-out; transform-origin:left center; }
+  @keyframes emoji-tilt {
+    35% { transform:rotate(-10deg) scale(1.11); }
+    70% { transform:rotate(5deg); }
+  }
+  @keyframes bubble-pop {
+    from { transform:scale(.95); }
+    65% { transform:scale(1.012); }
+  }
+  .pin-scene.demonstrate span { transform-origin:0 0; animation:pin-pulse .66s ease-out .2s; }
+  .pin-scene.demonstrate span:last-child { animation-delay:.94s; }
+  @keyframes pin-pulse {
+    40% { scale:1.16; box-shadow:0 0 0 8px #ffffff80; }
+    100% { scale:1; box-shadow:0 0 0 16px #fff0; }
+  }
+}
