@@ -83,7 +83,10 @@ h1 span { color: var(--blue); }
   box-shadow: 4px 4px 0 var(--ink);
 }
 .compare img, .compare input { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.compare input { cursor: ew-resize; margin: 0; opacity: 0; touch-action: pan-y; }
+.compare input { cursor: ew-resize; margin: 0; opacity: 0; touch-action: pan-y; appearance:none; }
+/* The visible divider follows the pointer across the full image width. */
+.compare input::-webkit-slider-thumb { appearance:none; width:1px; height:100%; }
+.compare input::-moz-range-thumb { width:1px; border:0; }
 .ink { clip-path: inset(0 calc(100% - var(--split)) 0 0); background: white; }
 .tag {
   position: absolute;
