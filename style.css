@@ -426,3 +426,47 @@ dialog form .button { background: white; color: var(--ink); }
   .support h2 { margin-bottom:22px; font-size:29px; }
   .compat { font-size:clamp(12px,3.45vw,14px); }
 }
+
+/* 소개 */
+#about { padding-bottom: clamp(56px, 5vw, 80px); }
+.story { display: grid; grid-template-columns: 36% 58%; gap: 6%; }
+.story p:first-child { margin-top: 2px; }
+.unit .path { list-style: none; counter-reset: path; padding: 0; margin-top: clamp(40px, 4vw, 60px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.path li { counter-increment: path; }
+.path .zoom { width: 100%; }
+.path img { aspect-ratio: 1.5; object-fit: cover; }
+.path h3 { margin-top: 18px; font-size: 21px; }
+.path h3::before { content: counter(path) '. '; color: var(--blue); }
+.path li p { margin-top: 8px; font-size: 17px; line-height: 1.6; }
+.facts { margin-top: clamp(40px, 4vw, 56px); }
+.facts > div { grid-template-columns: 16% 1fr; }
+.section-title > div { max-width: 800px; }
+#crowd > p { max-width: 800px; }
+.lede { margin-top: 16px; font-size: 19px; max-width: 800px; }
+.weather-head { gap: 40px; align-items: end; }
+.weather-head > div:first-child { max-width: 620px; }
+.weather .weather-head p { margin-top: 12px; font-size: 18px; }
+.chat p + p { margin-top: 14px; }
+.chat h2 + p { margin-top: 16px; }
+.tool-area figcaption { text-align: left; }
+.tool-area figcaption strong { display: block; font-size: 21px; font-weight: 720; }
+.tool-area figcaption span { display: block; margin-top: 4px; min-height: 3.3em; font-weight: 450; color: var(--body); }
+@media (max-width: 1190px) {
+  .lede, .weather .weather-head p { font-size: 17px; }
+  .path { gap: 18px; }
+  .path li p { font-size: 16px; }
+}
+@media (max-width: 980px) {
+  .unit .path { grid-template-columns: 1fr 1fr; gap: 32px 22px; }
+  .weather-head { align-items: stretch; flex-direction: column; gap: 20px; }
+  .facts > div { grid-template-columns: 22% 1fr; }
+}
+@media (max-width: 760px) {
+  .story { display: block; }
+  .story p:first-child { margin-top: 16px; }
+  .unit .path { grid-template-columns: 1fr; gap: 30px; }
+  .path h3 { margin-top: 14px; font-size: 20px; }
+  .facts > div { grid-template-columns: 1fr; gap: 4px; }
+  .lede, .weather .weather-head p { font-size: 16px; }
+  .tool-area figcaption strong { font-size: 18px; }
+}
