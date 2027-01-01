@@ -122,6 +122,7 @@ Array.from(pens.children).forEach((button, index) => {
     const sample = button.querySelector('img');
     setPicture(paper, sample.src, sample.srcset);
     paper.alt = '교실 예시, ' + button.textContent;
+    $('#pen-label').textContent = button.textContent;
     paper.width = Number(sample.getAttribute('width'));
     paper.height = Number(sample.getAttribute('height'));
     markSelected(pens, index);
