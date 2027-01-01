@@ -54,11 +54,12 @@ document.querySelectorAll('.compare').forEach(compare => {
   function splitView() {
     const percent = Number(slider.value);
     compare.style.setProperty('--split', percent + '%');
-    const first = left?.textContent || '고치기 전';
-    const last = right?.textContent || '고친 뒤';
+    const first = left.textContent;
+    const last = right.textContent;
     slider.setAttribute('aria-valuetext', first + ' ' + percent + '%, ' + last + ' ' + (100 - percent) + '%');
-    if (left) left.hidden = percent < 21;
-    if (right) right.hidden = percent > 76;
+    left.hidden = right.hidden = false;
+    left.hidden = percent * compare.clientWidth / 100 < left.offsetWidth + left.offsetLeft + 8;
+    right.hidden = (100 - percent) * compare.clientWidth / 100 < right.offsetWidth + parseFloat(getComputedStyle(right).right) + 8;
     if (presets.length) compare.classList.toggle('unsplit', percent === 0 || percent === 100);
     presets.forEach(button => {
       const selected = button.dataset.split === slider.value ||
@@ -86,6 +87,7 @@ document.querySelectorAll('.compare').forEach(compare => {
     slider.value = button.dataset.split;
     splitView();
   }));
+  new ResizeObserver(splitView).observe(compare);
   splitView();
 });
 

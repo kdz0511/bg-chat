@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
   <link rel="icon" href="img/icon/app.svg" type="image/svg+xml">
   <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="style.css?v=pin4">
-  <script defer src="script.js?v=pin3"></script>
+  <link rel="stylesheet" href="style.css?v=class5">
+  <script defer src="script.js?v=class5"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -64,10 +64,23 @@
         </div>
         <p>배경짓기로 뽑은 PSD에는 선화와 색이 서로 다른 레이어에 들어 있습니다. 클립스튜디오에서 선화만 연하게 해도 책상 색은 그대로입니다.</p>
       </div>
-      <div class="class-pair">
-        <figure><button class="zoom"><img loading="lazy" srcset="img/small/cut-talk-raw-480.webp 480w, img/cut/talk-raw.webp 1200w" sizes="(max-width: 760px) 90vw, (max-width: 1400px) 44vw, 610px" width="1200" height="800" src="img/cut/talk-raw.webp" alt="교실에 사람 모형 네 명을 세운 스케치업 화면"></button><figcaption>스케치업에서 구도를 잡은 화면</figcaption></figure>
-        <figure><button class="zoom"><img loading="lazy" srcset="img/small/cut-talk-full-480.webp 480w, img/small/cut-talk-full-1000.webp 1000w, img/cut/talk-full.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1400px) 44vw, 610px" width="2000" height="1333" src="img/cut/talk-full.webp" alt="선화에 색과 그림자를 합친 교실"></button><figcaption>같은 구도로 뽑은 웹툰 배경</figcaption></figure>
-      </div>
+      <figure class="class-demo">
+        <div class="compare class-compare" style="--split: 50%">
+          <img loading="lazy" srcset="img/small/cut-talk-full-480.webp 480w, img/small/cut-talk-full-1000.webp 1000w, img/small/cut-talk-full-1440.webp 1440w, img/cut/talk-full.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1080px) 90vw, 960px" width="2000" height="1333" src="img/cut/talk-full.webp" alt="선화에 색과 그림자를 합친 교실">
+          <img class="ink" loading="lazy" srcset="img/small/cut-talk-raw-480.webp 480w, img/cut/talk-raw.webp 1200w" sizes="(max-width: 760px) 90vw, (max-width: 1080px) 90vw, 960px" width="1200" height="800" src="img/cut/talk-raw.webp" alt="교실에 사람 모형 네 명을 세운 스케치업 화면">
+          <span class="tag left">스케치업 원본</span><span class="tag right">배경짓기 결과</span>
+          <span class="divider" aria-hidden="true"><i></i></span>
+          <input type="range" min="0" max="100" value="50" aria-label="교실 원본과 배경짓기 결과 비교" aria-describedby="class-how">
+        </div>
+        <figcaption>
+          <span id="class-how">좌우로 밀어 창틀 선과 바닥 그림자를 비교해 보세요.</span>
+          <div class="class-options" role="group" aria-label="교실 그림 보기">
+            <button data-split="100">원본</button>
+            <button data-split="50">비교</button>
+            <button data-split="0">결과</button>
+          </div>
+        </figcaption>
+      </figure>
       <div class="case-end">
         <p>갖고 있는 스케치업 파일을 그대로 열어 쓰면 됩니다. 인물 자리를 잡고 펜 선을 골라 PSD로 저장하는 과정은 AI 없이도 됩니다.</p>
         <a href="#chat">채팅으로 새 배경 만드는 과정 보기</a>
@@ -80,7 +93,7 @@
         <p>가운데 앉은 인물의 손을 끌어서 팔이 책상 위에 자연스럽게 놓이도록 맞췄습니다.</p>
         <p>남녀 네 체형과 어린이 모형이 있습니다. 자세 24가지 중 가까운 것을 고르고 손발과 무릎, 시선을 조절합니다. 얼굴에는 캐릭터 이름을 표시할 수 있습니다.</p>
         <p>사람 모형은 PSD에 따로 들어갑니다. 그 위에 인물을 다 그리면 모형 레이어만 끄면 됩니다.</p>
-      <figure class="pose-detail"><button class="zoom"><img loading="lazy" srcset="img/small/cut-talk-full-480.webp 480w, img/small/cut-talk-full-1000.webp 1000w, img/cut/talk-full.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1400px) 44vw, 610px" width="2000" height="1333" src="img/cut/talk-full.webp" alt="선화에 색과 그림자를 합친 교실"></button><figcaption>책상 높이에 맞춰 팔을 올린 모형</figcaption></figure></div>
+      <figure class="pose-detail"><button class="zoom"><img loading="lazy" srcset="img/small/cut-talk-full-480.webp 480w, img/small/cut-talk-full-1000.webp 1000w, img/cut/talk-full.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1080px) 90vw, 960px" width="2000" height="1333" src="img/cut/talk-full.webp" alt="선화에 색과 그림자를 합친 교실"></button><figcaption>책상 높이에 맞춰 팔을 올린 모형</figcaption></figure></div>
       <div class="pair"><figure><button class="zoom"><img loading="lazy" src="img/ui/person.webp" width="800" height="1520" alt="체형과 키를 선택하는 프로그램 창" ></button><figcaption>체형 선택</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/ui/pose.webp" width="800" height="1520" alt="자세 24가지가 보이는 프로그램 창" ></button><figcaption>자세 선택</figcaption></figure></div>
     </section>
     <section class="tinted" id="lens">
@@ -196,26 +209,16 @@
           <li>이 의자만 넘어뜨리기</li>
         </ol>
         <p>이 예시에서는 수정에 <strong>32초</strong>가 걸렸습니다. 고친 모습은 이전 장면과 비교하고, 필요하면 요청 전으로 되돌릴 수 있습니다.</p>
-        <div class="pin-photos" role="group" aria-label="포장마차 예시 크게 보기">
-          <button class="zoom"><img loading="lazy" src="img/pocha.webp" width="1400" height="720" alt="밤 골목길의 포장마차">원래 장면</button>
-          <button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-pins.webp" alt="천막과 왼쪽 의자에 핀을 찍은 채팅 창">핀 찍은 화면</button>
-          <button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-compare.webp" alt="수정 전후의 포장마차를 비교하는 채팅 창">비교 화면</button>
+      </div>
+      <div class="pin-example">
+        <button class="zoom pin-scene" aria-label="포장마차 원본 크게 보기"><img loading="lazy" src="img/pocha.webp" width="1400" height="720" alt="밤 골목길의 포장마차">
+          <span aria-hidden="true">1</span><span aria-hidden="true">2</span>
+        </button>
+        <div class="pin-photos" role="group" aria-label="프로그램 화면 크게 보기">
+          <button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-pins.webp" alt="천막과 왼쪽 의자에 핀을 찍은 채팅 창">핀 찍은 화면 보기</button>
+          <button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-compare.webp" alt="수정 전후의 포장마차를 비교하는 채팅 창">비교 화면 보기</button>
         </div>
       </div>
-      <figure class="pin-demo">
-        <figcaption id="pin-how">좌우로 밀어 천막 색을 비교해 보세요.</figcaption>
-        <div class="compare pin-compare" style="--split: 20%">
-          <div class="crop"><img loading="lazy" src="img/ui-compare.webp" width="668" height="1324" alt="고친 뒤 빨간색으로 바뀐 천막과 가림막"></div>
-          <div class="crop ink"><img loading="lazy" src="img/ui-pins.webp" width="668" height="1324" alt="고치기 전 주황색 천막과 가림막"></div>
-          <span class="divider" aria-hidden="true"><i></i></span>
-          <input type="range" min="0" max="100" value="20" aria-label="포장마차 천막 수정 전후 비교" aria-describedby="pin-how">
-        </div>
-        <div class="pin-options" role="group" aria-label="천막 비교 방식">
-          <button data-split="100">고치기 전</button>
-          <button data-split="20">전후 비교</button>
-          <button data-split="0">고친 뒤</button>
-        </div>
-      </figure>
     </section>
 
     <section class="tools" id="tools">
