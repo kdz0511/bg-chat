@@ -12,9 +12,9 @@
   <meta property="og:description" content="스케치업에 설치하는 웹툰 배경 올인원 팩. 사람 모형, 군중, 어안렌즈, 펜 선, 레이어로 나뉜 PSD까지 들어 있습니다.">
   <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
   <link rel="icon" href="img/icon/app.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="font.css?v=motion2">
-  <link rel="stylesheet" href="style.css?v=motion2">
-  <script defer src="script.js?v=motion2"></script>
+  <link rel="stylesheet" href="font.css?v=motion3">
+  <link rel="stylesheet" href="style.css?v=motion3">
+  <script defer src="script.js?v=motion3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -185,7 +185,11 @@
         </div>
         <div class="chat-story">
           <p>채팅창에 필요한 장소를 글로 적으면 스케치업에 3D로 만들어집니다. 만들어진 다음에는 카메라를 돌려서 다른 컷도 찍고 벤치도 옮길 수 있습니다.</p>
-          <p>이 정류장은 <strong>2분 39초</strong> 걸렸습니다. 채팅은 Claude나 ChatGPT 유료 구독이 있어야 합니다.</p>
+          <figure class="asked">
+            <figcaption>실제로 보낸 내용</figcaption>
+            <blockquote>한적한 동네 버스 정류장 배경 만들어 줘. 지붕 있는 정류장이랑 벤치, 표지판, 가로등, 나무 두 그루, 뒤에 낮은 담장. 묻지 말고 바로 만들고 장면 하나 저장해 줘.</blockquote>
+          </figure>
+          <p>이렇게 보내고 <strong>2분 39초</strong> 걸려서 나온 게 아래 정류장입니다. 채팅은 Claude나 ChatGPT 유료 구독이 있어야 합니다.</p>
         </div>
         <div class="weather-head" id="weather">
           <div><h3 id="weather-title">시간대와 날씨</h3><p>다 같은 정류장입니다. 시간대랑 날씨만 바꿨습니다.</p></div>
@@ -220,6 +224,27 @@
         </div>
       </div>
     </section>
+    <section class="wrap workflow ruled" id="making" aria-labelledby="making-title">
+      <div>
+        <h2 id="making-title">채팅으로 만드는 순서</h2>
+        <ol class="steps">
+          <li><h3>글로 적기</h3><p>어떤 장소인지 적습니다. 짧게 써도 되고, 폭이나 들어갈 물건까지 적어도 됩니다. 참고 사진도 끌어다 넣을 수 있습니다.</p></li>
+          <li><h3>기다리기</h3><p>바닥이랑 벽부터 만들고 가구, 소품 순서로 채웁니다. 만드는 동안 다음에 시킬 걸 미리 적어서 예약해 둘 수 있습니다.</p></li>
+          <li><h3>확인하고 고치기</h3><p>검수 버튼을 누르면 떠 있는 물건이나 겹친 면을 찾아 줍니다. 마음에 안 드는 데는 핀을 찍어서 고칩니다.</p></li>
+          <li><h3>PSD로 뽑기</h3><p>여기부터는 다른 배경이랑 똑같습니다. 각도를 저장하고 선을 골라서 뽑습니다.</p></li>
+        </ol>
+        <p class="note">걸리는 시간은 배경 크기에 따라 다릅니다.</p>
+      </div>
+      <div class="made">
+        <h3>만들어진 배경은</h3>
+        <dl>
+          <div><dt>태그</dt><dd>바닥, 벽, 가구, 소품이 나뉘어 있습니다. 앞벽만 끄고 안쪽을 찍을 수 있습니다.</dd></div>
+          <div><dt>문, 서랍</dt><dd>문, 창문, 서랍은 눌러서 여닫습니다.</dd></div>
+          <div><dt>간판 글자</dt><dd>간판이나 메뉴판에 한글이 들어갑니다. 위에 나온 포장마차 간판도 채팅으로 만든 겁니다.</dd></div>
+          <div><dt>파일</dt><dd>그냥 스케치업 파일입니다. 직접 고쳐도 되고 다음 화에 또 써도 됩니다.</dd></div>
+        </dl>
+      </div>
+    </section>
 
     <section class="tools" id="tools">
       <div class="wrap">
@@ -248,6 +273,8 @@
         <h2 id="faq-title">자주 묻는 질문</h2>
         <div>
         <details><summary>스케치업을 처음 쓰는데 괜찮나요?</summary><p>채팅으로 배경을 만들 수 있어서 모델링은 몰라도 됩니다. 화면 돌리고 확대하는 것만 먼저 익혀 두세요.</p></details>
+          <details><summary>갖고 있던 배경도 채팅으로 고칠 수 있나요?</summary><p>됩니다. 스케치업에서 파일을 열어 놓고 고칠 걸 적으면 됩니다. 구매한 배경이면 판매처 이용 조건을 먼저 확인해 주세요.</p></details>
+          <details><summary>Claude랑 ChatGPT 중에 뭘 써야 하나요?</summary><p>둘 다 됩니다. 쓰던 걸로 연결하고 나중에 설정에서 바꿔도 됩니다.</p></details>
           <details><summary>웹이나 아이패드에서도 되나요?</summary><p>안 됩니다. 컴퓨터에 설치하는 데스크톱 버전에서만 됩니다.</p></details>
           <details><summary>맥에서도 되나요?</summary><p>아직 확인 중입니다.</p></details>
           <details><summary>AI 유료 구독이 필요한가요?</summary><p>채팅이랑 콘티로 장면 잡기를 쓸 때만 필요합니다. 구독은 본인 계정으로 따로 하셔야 합니다. 나머지 도구는 구독 없이 됩니다.</p></details>
