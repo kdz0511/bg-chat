@@ -115,6 +115,20 @@ $('#solo').addEventListener('click', () => {
 });
 updateLayers();
 
+function showDialogue(id, [emoji, text]) {
+  const balloon = $(id);
+  balloon.querySelector('span').textContent = emoji;
+  balloon.querySelector('p').textContent = text;
+}
+
+const penLines = {
+  '깔끔한 펜': ['🖋️', '창틀 선이 딱 떨어지네!'],
+  '힘 있는 펜': ['💪', '이번 컷은 선에 힘 좀 줄까?'],
+  '손그림': ['✍️', '자 대고 그린 느낌, 조금만 빼자.'],
+  '연필': ['✏️', '회상 장면엔 연필이 어울리겠다.'],
+  '스케치업 화면': ['👀', '원래 선은 어땠더라?'],
+  '색을 넣은 컷': ['🎨', '색까지 얹으니 이런 느낌이구나!']
+};
 const pens = $('.samples');
 const paper = $('.pen-grid .zoom img');
 Array.from(pens.children).forEach((button, index) => {
@@ -126,6 +140,7 @@ Array.from(pens.children).forEach((button, index) => {
     paper.width = Number(sample.getAttribute('width'));
     paper.height = Number(sample.getAttribute('height'));
     markSelected(pens, index);
+    showDialogue('#pen-dialogue', penLines[button.textContent.trim()]);
   });
 });
 
@@ -154,6 +169,14 @@ const weather = [
   ['비', 'rain', '밤비가 내리는 버스 정류장'],
   ['눈', 'snow', '눈이 내리는 낮의 버스 정류장']
 ];
+const weatherLines = {
+  dawn: ['🥱', '첫차는 언제 오려나…'],
+  day: ['☀️', '햇빛 뜨겁다. 그늘로 가자!'],
+  sunset: ['🌇', '잠깐, 저 노을 좀 봐!'],
+  night: ['🌙', '막차… 아직 안 끊겼겠지?'],
+  rain: ['☔', '아… 우산 교실에 두고 왔다!'],
+  snow: ['❄️', '어? 첫눈이다!']
+};
 const weatherButtons = $('.switch');
 const busPictures = [];
 weather.forEach(([name, file, alt], index) => {
@@ -165,6 +188,7 @@ weather.forEach(([name, file, alt], index) => {
     setPicture($('#bus'), src, srcset);
     $('#bus').alt = alt;
     markSelected(weatherButtons, index);
+    showDialogue('#weather-dialogue', weatherLines[file]);
   });
   weatherButtons.append(button);
 });

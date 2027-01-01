@@ -568,3 +568,27 @@ nav { gap:clamp(16px,2.05vw,36px); }
   .line > p { font-size:16px; }
   .line > span { font-size:31px; }
 }
+
+/* 기능별 말풍선 */
+.aside-line {
+  margin-block:18px;
+  --gap:14px;
+}
+.aside-line > span { font-size:35px; }
+.aside-line > p {
+  padding:12px 19px;
+  font-size:clamp(16px,1.38vw,20px);
+  border-radius:19px;
+}
+.tinted .aside-line:not(.reply) { --paper:white; }
+.aside-line.reply { margin-left:auto; }
+#wall .aside-line { margin-left:0; }
+#pen-dialogue { margin:22px 0 0; }
+#weather-dialogue { margin:0 0 20px; }
+@media(max-width:980px) {
+  .aside-line { --gap:12px; margin-block:15px; }
+  .aside-line > span { font-size:30px; }
+  .aside-line > p { padding:11px 15px; border-radius:17px; font-size:16px; }
+  #weather-dialogue { margin-bottom:14px; }
+  #pen-dialogue { margin-top:18px; }
+}
