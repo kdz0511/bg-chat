@@ -8,14 +8,21 @@ function setPicture(img, src, srcset) {
   img.srcset = srcset;
   img.src = src;
 }
-function warm(button, target, src, srcset) {
-  const load = () => {
-    const img = new Image();
-    img.sizes = target.sizes;
-    setPicture(img, src, srcset);
-  };
-  button.addEventListener('pointerenter', load, { once: true });
-  button.addEventListener('focus', load, { once: true });
+// 버튼을 눌렀을 때 바로 바뀌도록 그 구역에 다가가면 나머지 그림을 미리 받는다.
+const ready = [];
+function preload(area, target, pictures) {
+  const watch = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    watch.disconnect();
+    for (const [src, srcset] of pictures) {
+      const img = new Image();
+      img.sizes = target.sizes;
+      setPicture(img, src, srcset);
+      img.decode().catch(() => { /* 못 받은 그림은 누를 때 다시 받는다. */ });
+      ready.push(img);
+    }
+  }, { rootMargin: '700px 0px' });
+  watch.observe(area);
 }
 const nav = $('#nav');
 
@@ -111,8 +118,6 @@ updateLayers();
 const pens = $('.samples');
 const paper = $('.pen-grid .zoom img');
 Array.from(pens.children).forEach((button, index) => {
-  const thumb = button.querySelector('img');
-  warm(button, paper, thumb.src, thumb.srcset);
   button.addEventListener('click', () => {
     const sample = button.querySelector('img');
     setPicture(paper, sample.src, sample.srcset);
@@ -122,6 +127,8 @@ Array.from(pens.children).forEach((button, index) => {
     markSelected(pens, index);
   });
 });
+
+preload(pens, paper, Array.from(pens.querySelectorAll('img'), img => [img.src, img.srcset]));
 
 const film = $('#film');
 const video = film.querySelector('video');
@@ -147,11 +154,12 @@ const weather = [
   ['눈', 'snow', '눈이 내리는 낮의 버스 정류장']
 ];
 const weatherButtons = $('.switch');
+const busPictures = [];
 weather.forEach(([name, file, alt], index) => {
   const button = iconButton(name);
   const src = 'img/bus-' + file + '.webp';
   const srcset = 'img/small/bus-' + file + '-1000.webp 1000w, ' + 'img/small/bus-' + file + '-1440.webp 1440w, ' + src + ' 2000w';
-  warm(button, $('#bus'), src, srcset);
+  busPictures.push([src, srcset]);
   button.addEventListener('click', () => {
     setPicture($('#bus'), src, srcset);
     $('#bus').alt = alt;
@@ -160,6 +168,7 @@ weather.forEach(([name, file, alt], index) => {
   weatherButtons.append(button);
 });
 markSelected(weatherButtons, 3);
+preload(weatherButtons, $('#bus'), busPictures);
 
 const tools = [
   ['투시선', 'lens', '누각 위에 표시한 투시선'],
@@ -178,18 +187,25 @@ const tools = [
   ['클튜로 보내기', 'clip', '클튜로 보낼 범위와 레이어를 고르는 창']
 ];
 const toolList = $('.tool-list');
+const toolPreview = $('#tool-preview');
+const toolPictures = [];
 tools.forEach(([name, key, description], index) => {
   const button = iconButton(name, key);
+  const file = key + (['plan', 'clip'].includes(key) ? '-ui' : '-b');
+  const width = { plan: 1314, clip: 673 }[key] || 1040;
+  const src = 'img/tool/' + file + '.webp';
+  const srcset = 'img/small/tool-' + file + '-640.webp 640w, ' + src + ' ' + width + 'w';
+  toolPictures.push([src, srcset]);
   button.addEventListener('click', () => {
-    const suffix = ['plan', 'clip'].includes(key) ? '-ui' : '-b';
-    $('#tool-preview').src = 'img/tool/' + key + suffix + '.webp';
-    $('#tool-preview').alt = description;
+    setPicture(toolPreview, src, srcset);
+    toolPreview.alt = description;
     $('#tool-label').textContent = name;
     markSelected(toolList, index);
   });
   toolList.append(button);
 });
 markSelected(toolList, 0);
+preload(toolList, toolPreview, toolPictures);
 
 const dialog = $('#lightbox');
 const viewer = $('.viewer');
