@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
   <link rel="icon" href="img/icon/app.svg" type="image/svg+xml">
   <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="style.css?v=dialogue2">
-  <script defer src="script.js?v=dialogue2"></script>
+  <link rel="stylesheet" href="style.css?v=pin3">
+  <script defer src="script.js?v=pin3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -196,23 +196,38 @@
           <li>이 의자만 넘어뜨리기</li>
         </ol>
         <p>이 예시에서는 수정에 <strong>32초</strong>가 걸렸습니다. 고친 모습은 이전 장면과 비교하고, 필요하면 요청 전으로 되돌릴 수 있습니다.</p>
-        <button class="zoom"><img loading="lazy" src="img/pocha.webp" width="1400" height="720" alt="밤 골목길에 불을 켠 포장마차 배경"></button>
+        <div class="pin-photos" role="group" aria-label="포장마차 예시 크게 보기">
+          <button class="zoom"><img loading="lazy" src="img/pocha.webp" width="1400" height="720" alt="밤 골목길의 포장마차">원래 장면</button>
+          <button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-pins.webp" alt="천막과 왼쪽 의자에 핀을 찍은 채팅 창">핀 찍은 화면</button>
+          <button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-compare.webp" alt="수정 전후의 포장마차를 비교하는 채팅 창">비교 화면</button>
+        </div>
       </div>
-      <div class="pair">
-        <figure><button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-pins.webp" alt="포장마차 그림에서 고칠 곳에 핀을 찍은 채팅 창"></button><figcaption>고칠 곳에 핀 찍기</figcaption></figure>
-        <figure><button class="zoom"><img loading="lazy" width="668" height="1324" src="img/ui-compare.webp" alt="수정 전후의 포장마차를 비교하는 채팅 창"></button><figcaption>고치기 전후 비교</figcaption></figure>
-      </div>
+      <figure class="pin-demo">
+        <figcaption id="pin-how">좌우로 밀어 천막 색을 비교해 보세요.</figcaption>
+        <div class="compare pin-compare" style="--split: 20%">
+          <div class="crop"><img loading="lazy" src="img/ui-compare.webp" width="668" height="1324" alt="고친 뒤 빨간색으로 바뀐 천막과 가림막"></div>
+          <div class="crop ink"><img loading="lazy" src="img/ui-pins.webp" width="668" height="1324" alt="고치기 전 주황색 천막과 가림막"></div>
+          <span class="divider" aria-hidden="true"><i></i></span>
+          <input type="range" min="0" max="100" value="20" aria-label="포장마차 천막 수정 전후 비교" aria-describedby="pin-how">
+        </div>
+        <div class="pin-options" role="group" aria-label="천막 비교 방식">
+          <button data-split="100">고치기 전</button>
+          <button data-split="20">전후 비교</button>
+          <button data-split="0">고친 뒤</button>
+        </div>
+      </figure>
     </section>
 
     <section class="tools" id="tools">
       <div class="wrap">
         <h2>그 밖의 도구</h2>
-        <p class="lede">인물을 그릴 때는 투시선을, 카메라 앞을 벽이 가릴 때는 보이기와 숨기기를 씁니다. 도구를 골라 예시를 확인해 보세요. 여기 있는 도구는 모두 AI 없이 쓸 수 있습니다.</p>
+        <p class="lede">도구를 골라 작업 예시와 사용법을 확인해 보세요. 모두 AI 없이 쓸 수 있습니다.</p>
         <div class="tool-area">
           <div class="tool-list" role="group" aria-label="도구별 그림 보기"></div>
-          <figure aria-live="polite">
+          <figure aria-live="polite" id="tool-example">
+            <div id="tool-dialogue" class="line aside-line"><span aria-hidden="true">📐</span><p>누각에 난간을 더 그리려면 어느 선에 맞추지?</p></div>
             <button class="zoom"><img id="tool-preview" loading="lazy" srcset="img/small/tool-lens-b-640.webp 640w, img/tool/lens-b.webp 1040w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 45vw, 608px" src="img/tool/lens-b.webp" alt="누각 위에 표시한 투시선"></button>
-            <figcaption><strong id="tool-label">투시선</strong><span id="tool-text">장면에 맞는 투시선을 그림으로 저장합니다. 소품이나 인물을 그릴 때 기준으로 씁니다.</span></figcaption>
+            <figcaption><strong id="tool-label">투시선</strong><span id="tool-text">현재 구도에 맞는 투시선을 그림으로 저장합니다. 클립스튜디오에서 배경 위에 겹쳐 두고, 누각 바닥과 같은 방향으로 뻗는 선을 따라 난간을 그립니다.</span></figcaption>
           </figure>
         </div>
       </div>
