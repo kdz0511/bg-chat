@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>배경짓기 | 웹툰 배경 올인원 팩</title>
-  <meta name="description" content="배경짓기는 웹툰 배경 올인원 팩 저장하는 확장 프로그램입니다. 교실 한 컷을 만드는 과정을 보고, 골목길 그림의 레이어를 직접 켜고 꺼 보세요.">
+  <meta name="description" content="배경짓기는 스케치업에 설치하는 웹툰 배경 작업용 확장 프로그램입니다. 교실 한 컷을 만드는 과정을 보고, 골목길 그림의 레이어를 직접 켜고 꺼 보세요.">
   <link rel="canonical" href="https://kdz0511.github.io/bg-chat/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kdz0511.github.io/bg-chat/">
   <meta property="og:title" content="배경짓기">
-  <meta property="og:description" content="가지고 있는 웹툰 배경 올인원 팩 뽑고, 클립스튜디오에서 선과 그림자를 따로 고칩니다.">
+  <meta property="og:description" content="배경짓기에는 사람 모형부터 군중 세우기와 PSD 출력까지 웹툰 배경 작업에 필요한 도구가 모여 있습니다. 스케치업에 설치해서 사용합니다.">
   <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
   <link rel="icon" href="img/icon/app.svg" type="image/svg+xml">
   <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="style.css?v=classroom1">
+  <link rel="stylesheet" href="style.css?v=dialogue1">
   <script defer src="script.js?v=classroom1"></script>
 </head>
 <body id="top">
@@ -57,11 +57,12 @@
 
     <section class="wrap unit" id="about" aria-labelledby="about-title">
       <div class="story">
-        <h2 id="about-title">교실 한 컷을<br><span>원고에 넣기까지</span></h2>
-        <div>
-          <p>교실 배경 위에 인물을 그리다 보면 창틀 선이 인물의 윤곽선보다 진할 때가 있습니다. 선과 색이 한 장에 붙어 있으면 창틀 선만 연하게 하기도 쉽지 않습니다.</p>
-          <p>배경짓기로 뽑은 PSD를 클립스튜디오에서 열면 선화와 그림자가 따로 있습니다. 창틀 선을 연하게 하거나 바닥 그림자를 줄여도 책상 색은 그대로 남습니다.</p>
+        <h2 id="about-title">창틀 선 하나 때문에<br><span>배경을 또 뽑아요?!</span></h2>
+        <div class="exchange">
+          <div class="line"><span aria-hidden="true">👀</span><p>주인공보다 창틀이 먼저 보여…<br>선만 좀 연하게 해 볼까?</p></div>
+          <div class="line reply"><span aria-hidden="true">😱</span><p>잠깐, 책상 색까지 왜 흐려져?!</p></div>
         </div>
+        <p>배경짓기로 뽑은 PSD에는 선화와 색이 서로 다른 레이어에 들어 있습니다. 클립스튜디오에서 선화만 연하게 해도 책상 색은 그대로입니다.</p>
       </div>
       <div class="class-pair">
         <figure><button class="zoom"><img loading="lazy" srcset="img/small/cut-talk-raw-480.webp 480w, img/cut/talk-raw.webp 1200w" sizes="(max-width: 760px) 90vw, (max-width: 1400px) 44vw, 610px" width="1200" height="800" src="img/cut/talk-raw.webp" alt="교실에 사람 모형 네 명을 세운 스케치업 화면"></button><figcaption>스케치업에서 구도를 잡은 화면</figcaption></figure>
@@ -139,7 +140,11 @@
     </section>
 
     <section class="wrap unit ruled" id="crowd">
-      <h2>군중 세우기</h2><p>이 거리에는 사람 모형이 46명 있습니다. 바닥에 점을 찍어 사람들이 다닐 구역을 정하면 체형과 자세가 다른 모형이 들어섭니다. 벽이나 가구와 겹치는 자리는 비워 둡니다.</p>
+      <div class="scene-heading">
+        <h2>군중 세우기</h2>
+        <div class="line"><span aria-hidden="true">😵‍💫</span><p>잠깐만요, 저 46명을 일일이 세워야 해요?!</p></div>
+      </div>
+      <p>바닥에 점을 찍어 사람들이 다닐 구역을 정하면 체형과 자세가 다른 모형이 들어섭니다. 이 거리에는 그렇게 46명을 세웠습니다. 벽이나 가구와 겹치는 자리는 비워 둡니다.</p>
       <p>사람 수와 간격, 바라보는 방향을 정할 수 있습니다. 주인공 앞을 가리는 사람이 있으면 그 모형만 옮기거나 지우면 됩니다.</p>
       <div class="crowd-art"><button class="zoom"><img loading="lazy" srcset="img/small/cut-street-full-1000.webp 1000w, img/small/cut-street-full-1440.webp 1440w, img/cut/street-full.webp 2000w" sizes="(max-width: 760px) 90vw, (max-width: 1300px) 68vw, 935px" src="img/cut/street-full.webp" width="2000" height="1417" alt="사람 모형 46명이 서 있는 벽돌 건물 사이의 거리" ></button><button class="zoom"><img loading="lazy" src="img/ui/crowd.webp" width="800" height="1520" alt="군중 세우기에서 인원과 영역을 설정하는 프로그램 창" ></button></div>
     </section>
@@ -153,8 +158,11 @@
     </section>
     <section class="weather" id="chat" aria-labelledby="chat-title">
       <div class="wrap">
-        <div class="chat-story">
+        <div class="scene-heading">
           <h2 id="chat-title">채팅으로 배경 만들기</h2>
+          <div class="line"><span aria-hidden="true">🤔</span><p>머릿속엔 딱 그려지는데… 이런 정류장, 어디서 찾지?</p></div>
+        </div>
+        <div class="chat-story">
           <p>이번에는 하교 장면에 쓸 버스 정류장입니다. 쓸 만한 배경이 없다면 채팅창에 원하는 장소를 글로 적습니다. 스케치업 안에 3D 모델이 생기면 카메라를 돌려 다른 컷을 잡거나 벤치 위치를 바꿀 수 있습니다.</p>
           <p>이 정류장을 만드는 데 <strong>2분 39초</strong>가 걸렸습니다. 채팅에는 Claude나 ChatGPT 유료 구독이 필요합니다.</p>
         </div>

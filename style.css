@@ -427,8 +427,6 @@ dialog form .button { background: white; color: var(--ink); }
 
 /* 소개 */
 #about { padding-bottom: clamp(56px, 5vw, 80px); }
-.story { display: grid; grid-template-columns: 36% 58%; gap: 6%; }
-.story p:first-child { margin-top: 2px; }
 .section-title > div { max-width: 800px; }
 #crowd > p { max-width: 800px; }
 .lede { margin-top: 16px; font-size: 19px; max-width: 800px; }
@@ -447,8 +445,6 @@ dialog form .button { background: white; color: var(--ink); }
   .weather-head { align-items: stretch; flex-direction: column; gap: 20px; }
 }
 @media (max-width: 760px) {
-  .story { display: block; }
-  .story p:first-child { margin-top: 16px; }
   .lede, .weather .weather-head p { font-size: 16px; }
   .tool-area figcaption strong { font-size: 18px; }
 }
@@ -456,8 +452,6 @@ dialog form .button { background: white; color: var(--ink); }
 nav { gap:clamp(16px,2.05vw,36px); }
 .intro .about { margin-top:24px; max-width:440px; }
 #about { border-top:1px solid var(--rule); }
-.story { align-items:center; }
-.story h2 { line-height:1.27; }
 .class-pair { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin:36px 0 24px; }
 .class-pair .zoom { width:100%; }
 .class-pair figcaption { font-size:17px; }
@@ -497,9 +491,6 @@ nav { gap:clamp(16px,2.05vw,36px); }
 @media(max-width:760px) {
   .intro .about { margin-top:17px; }
   .class-pair { grid-template-columns:1fr; gap:22px; margin:24px 0 20px; }
-  .story h2 br { display:none; }
-  .story h2 br + span::before { content:" "; }
-  .story h2 { font-size:clamp(23px,7.15vw,31px); }
   .class-pair figcaption,.pose-detail figcaption { font-size:15px; }
   .case-end { display:block; padding-top:16px; }
   .case-end a { display:inline-block; margin-top:12px; }
@@ -510,4 +501,70 @@ nav { gap:clamp(16px,2.05vw,36px); }
   .pin-lines li { font-size:17px; padding:10px 0; }
   .pin-lines li::before { width:25px; height:25px; font-size:14px; }
   #pocha h2 { font-size:clamp(25px,7.4vw,31px); }
+}
+
+/* 작업 중 대화 */
+.story {
+  display:grid;
+  grid-template-columns:44% 49%;
+  column-gap:7%;
+  align-items:center;
+}
+.story h2 { line-height:1.23; font-size:clamp(34px,3.5vw,52px); }
+.story h2 span { color:var(--blue); }
+.story > p { max-width:500px; }
+.exchange { grid-column:2; grid-row:1 / 3; display:grid; gap:22px; }
+.scene-heading { display:flex; align-items:center; gap:clamp(28px,4vw,64px); }
+.scene-heading h2 { flex-shrink:0; }
+.line {
+  --paper:#edf1f5;
+  display:flex;
+  gap:var(--gap);
+  --gap:16px;
+  align-items:center;
+  width:fit-content;
+  max-width:100%;
+}
+.line > span { position:relative; font-size:42px; line-height:1.2; flex:none; }
+.line > p {
+  margin:0;
+  background:var(--paper);
+  border-radius:23px;
+  color:var(--ink);
+  padding:15px 24px;
+  font-size:clamp(17px,1.5vw,22px);
+  font-weight:650;
+  letter-spacing:-.035em;
+  line-height:1.45;
+  text-wrap:balance;
+}
+.line > span::after {
+  content:"";
+  position:absolute;
+  background:var(--paper);
+  width:14px;
+  height:16px;
+  top:50%;
+  left:calc(100% + var(--gap) - 11px);
+  transform:translateY(-50%);
+  clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+.reply { --paper:var(--blue); flex-direction:row-reverse; justify-self:end; }
+.reply > p { color:white; }
+.reply > span::after { left:auto; right:calc(100% + var(--gap) - 11px); transform:translateY(-50%) scaleX(-1); }
+.scene-heading .line > p { font-size:clamp(16px,1.35vw,20px); }
+.weather .line { --paper:white; }
+@media(max-width:980px){
+  .scene-heading { flex-direction:column; align-items:start; gap:18px; }
+  .line { --gap:13px; }
+  .line > span { font-size:34px; }
+  .line > p { padding:12px 17px; border-radius:18px; }
+  .story { grid-template-columns:46% 50%; column-gap:4%; }
+}
+@media(max-width:760px){
+  .story { display:block; }
+  .story h2 { font-size:clamp(31px,8.7vw,40px); }
+  .exchange { margin:23px 0 20px; gap:14px; }
+  .line > p { font-size:16px; }
+  .line > span { font-size:31px; }
 }
