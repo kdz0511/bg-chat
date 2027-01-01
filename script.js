@@ -51,65 +51,6 @@ slider.addEventListener('pointermove', event => {
 });
 splitView();
 
-const features = [
-  {
-    name: 'PSD 레이어', icon: 'shots',
-    text: '선화와 그림자, 색을 각각 다른 레이어로 저장합니다. 사람 모형도 별도 레이어로 분리됩니다.',
-    examples: [
-      ['장면 뽑기 창', 'tool/shots-ui', '누각의 컷과 뽑을 레이어를 고르는 장면 뽑기 창'],
-      ['레이어별 결과', 'tool/shots', '같은 누각에서 따로 뽑은 선화와 색, 그림자와 합친 결과'],
-      ['완성 컷', 'pavilion', '노을이 진 절벽 위 누각의 완성 컷']
-    ]
-  },
-  {
-    name: '펜 선', icon: 'mark',
-    text: '스케치업 선을 원하는 펜 느낌으로 바꿔 뽑습니다. 필압과 선의 흔들림을 조절할 수 있습니다.',
-    examples: [
-      ['깔끔한 펜', 'cut/talk-clean', '깔끔한 펜으로 뽑은 교실 선화'],
-      ['힘 있는 펜', 'cut/talk-line', '힘 있는 펜으로 뽑은 교실 선화'],
-      ['손그림', 'cut/talk-hand', '손그림 느낌의 교실 선화'],
-      ['연필', 'cut/talk-pencil', '연필로 그린 느낌의 교실 선화'],
-      ['스케치업 화면', 'cut/talk-raw', '교실에 사람 모형 네 명을 배치한 스케치업 화면'],
-      ['색을 넣은 컷', 'cut/talk-full', '교실의 책상과 사람 모형에 색을 넣어 뽑은 컷']
-    ]
-  },
-  {
-    name: '사람 모형', icon: 'person',
-    text: '자세는 24가지입니다. 남녀 네 체형과 어린이 모형이 있습니다. 손발을 끌어 자세를 바꾸고 얼굴에 캐릭터 이름을 표시할 수 있습니다.',
-    examples: [
-      ['자세', 'ui/pose', '사람 모형의 자세 24가지를 고르는 창'],
-      ['체형', 'ui/person', '사람 모형의 체형을 고르는 창']
-    ],
-    companion: ['cut/talk-full', '교실 안에서 각자 다른 자세를 취한 사람 모형']
-  },
-  {
-    name: '어안렌즈', icon: 'lens',
-    text: '세로 컷에 방 전체를 담습니다. 컷 비율은 2:3, 9:16, 1:2 중에서 고를 수 있습니다.',
-    examples: [
-      ['일반과 어안 비교', 'cut/normal-full', '일반 화각으로 본 교실', 'cut/fish-full', '같은 자리에서 어안렌즈로 본 교실 전체'],
-      ['어안 선화 비교', 'cut/fish-line', '2:3 어안렌즈 교실 선화', 'cut/f12-line', '1:2 어안렌즈 교실 선화']
-    ]
-  },
-  {
-    name: '구멍과 파편', icon: 'smash',
-    text: '벽에 구멍을 내거나 금이 가게 합니다. 벽을 조각내고 폭발시켜 파편이 튀는 장면도 만듭니다.',
-    examples: [
-      ['벽', 'cut/wall', '조각내기 전의 벽'],
-      ['조각내기', 'cut/shard', '금이 가고 조각이 갈라진 벽'],
-      ['폭발', 'cut/hole-raw', '폭발로 생긴 구멍 앞에 사람 모형을 세운 화면'],
-      ['완성 컷', 'cut/hole-full', '벽에 난 구멍을 통과하는 인물을 뽑은 컷']
-    ],
-    companion: ['ui/smash', '구멍과 파편 설정 창'],
-    initial: 3
-  },
-  {
-    name: '군중 세우기', icon: 'crowd',
-    text: '바닥에 영역을 찍으면 그 안을 사람 모형으로 채웁니다. 이 길거리 컷에는 46명을 세웠습니다.',
-    examples: [['길거리 예시', 'cut/street-full', '길거리에 사람 모형 46명을 세운 컷']],
-    companion: ['ui/crowd', '군중을 세울 영역과 인원을 설정하는 창']
-  }
-];
-
 function iconButton(label, icon) {
   const button = document.createElement('button');
   if (icon) {
@@ -122,69 +63,63 @@ function iconButton(label, icon) {
   button.append(label);
   return button;
 }
-function zoomButton(path, description) {
-  const button = document.createElement('button');
-  button.className = 'zoom';
-  button.setAttribute('aria-haspopup', 'dialog');
-  const img = new Image();
-  img.src = 'img/' + path + '.webp';
-  img.alt = description;
-  button.append(img);
-  return button;
-}
 function markSelected(parent, current) {
   Array.from(parent.children).forEach((button, index) => {
     button.setAttribute('aria-pressed', String(index === current));
   });
 }
-const tabs = $('.tabs');
-const choices = $('.choices');
-const stage = $('.stage');
-function selectFeature(index) {
-  const item = features[index];
-  Array.from(tabs.children).forEach((tab, n) => {
-    tab.setAttribute('aria-selected', String(index === n));
-    tab.tabIndex = index === n ? 0 : -1;
-  });
-  $('#demo').setAttribute('aria-labelledby', 'tab-' + index);
-  $('#feature-name').textContent = item.name;
-  $('#feature-info').textContent = item.text;
-  function showSample(n) {
-    const [, path, alt, second, secondAlt] = item.examples[n];
-    const extra = item.companion || (second && [second, secondAlt]);
-    stage.replaceChildren(zoomButton(path, alt));
-    stage.classList.toggle('double', Boolean(extra));
-    if (extra) stage.append(zoomButton(...extra));
-    markSelected(choices, n);
+
+// The five WebP files share a canvas. Only layer visibility changes.
+const boxes = Array.from(document.querySelectorAll('.checks input'));
+function updateLayers() {
+  const names = [];
+  for (const box of boxes) {
+    $('.l-' + box.value).hidden = !box.checked;
+    if (box.checked) names.push(box.parentElement.textContent.trim());
   }
-  choices.replaceChildren();
-  choices.hidden = item.examples.length === 1;
-  item.examples.forEach(([title], n) => {
-    const button = iconButton(title);
-    button.addEventListener('click', () => showSample(n));
-    choices.append(button);
-  });
-  showSample(item.initial || 0);
+  const label = names.length ? '표시 중인 레이어는 ' + names.join(', ') + '입니다.' : '모든 레이어를 껐습니다.';
+  $('.stack span').hidden = names.length > 0;
+  $('.stack').setAttribute('aria-label', '골목길. ' + label);
+  $('#layer-status').textContent = label;
 }
-features.forEach(({ name, icon }, index) => {
-  const tab = iconButton(name, icon);
-  tab.id = 'tab-' + index;
-  tab.setAttribute('role', 'tab');
-  tab.setAttribute('aria-controls', 'demo');
-  tab.addEventListener('click', () => selectFeature(index));
-  tabs.append(tab);
+$('.checks').addEventListener('change', updateLayers);
+$('#reset').addEventListener('click', () => {
+  boxes.forEach(box => box.checked = true);
+  updateLayers();
 });
-tabs.addEventListener('keydown', event => {
-  const current = Array.from(tabs.children).indexOf(event.target);
-  const size = features.length;
-  const next = { ArrowRight: (current + 1) % size, ArrowLeft: (current + size - 1) % size,
-    Home: 0, End: size - 1 }[event.key];
-  if (next === undefined) return;
-  event.preventDefault();
-  selectFeature(next);
-  tabs.children[next].focus();
+$('#solo').addEventListener('click', () => {
+  boxes.forEach(box => box.checked = box.value === 'line');
+  updateLayers();
 });
-selectFeature(0);
+updateLayers();
+
+const pens = $('.samples');
+const paper = $('.pen-grid .zoom img');
+Array.from(pens.children).forEach((button, index) => {
+  button.addEventListener('click', () => {
+    const sample = button.querySelector('img');
+    paper.src = sample.src;
+    paper.alt = '교실 예시, ' + button.textContent;
+    paper.width = Number(sample.getAttribute('width'));
+    paper.height = Number(sample.getAttribute('height'));
+    markSelected(pens, index);
+  });
+});
+
+const film = $('#film');
+const video = film.querySelector('video');
+$('#play').addEventListener('click', () => {
+  film.showModal();
+  video.play().catch(() => { /* Native playback controls remain available. */ });
+});
+film.addEventListener('close', () => {
+  video.pause();
+  video.currentTime = 0;
+});
+film.addEventListener('click', event => {
+  if (event.target === film) film.close();
+});
+
 
 const weather = [
   ['새벽', 'dawn', '동이 틀 무렵 불을 밝힌 버스 정류장'],
@@ -236,7 +171,7 @@ tools.forEach(([name, key, description], index) => {
 });
 markSelected(toolList, 0);
 
-const dialog = $('dialog');
+const dialog = $('#lightbox');
 const viewer = $('.viewer');
 const scale = $('#scale');
 document.querySelectorAll('.zoom').forEach(button => button.setAttribute('aria-haspopup', 'dialog'));

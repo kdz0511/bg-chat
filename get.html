@@ -8,7 +8,7 @@
 <meta name="description" content="이용권 키로 배경짓기 설치 파일 받기">
 <link rel="icon" href="icon/app.svg" type="image/svg+xml">
 <link rel="stylesheet" href="font.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="get.css">
 </head>
 <body>
   <header>
@@ -38,7 +38,16 @@
       <li>풀린 폴더에서 설치하기를 더블클릭합니다. 검은 창에서 uv를 설치할지 물으면 y를 누르고 엔터를 칩니다.</li>
       <li>스케치업을 켜고 배경짓기를 연 다음 같은 키를 한 번 더 넣습니다. 이때부터 1년입니다.</li>
     </ol>
-    <p class="hint">스케치업 데스크톱 2017 이상, 윈도우 10 이상에서 됩니다. 설치가 안 되면 화면 사진을 찍어서 <a href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">오픈채팅</a>으로 보내 주세요. 자주 나오는 오류는 <a href="index.html#help">여기</a> 정리해 뒀습니다.</p>
+    <p class="hint">스케치업 데스크톱 2017 이상, 윈도우 10 이상에서 됩니다. 설치가 안 되면 화면 사진을 찍어서 <a href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">오픈채팅</a>으로 보내 주세요. 자주 나오는 오류는 아래에 정리해 뒀습니다.</p>
+    <h2 id="help">설치가 안 될 때</h2>
+    <div class="help">
+      <details><summary>스케치업 2017 이상을 찾지 못함</summary><p>스케치업을 한 번 켰다가 끄고 설치하기.bat을 다시 실행하세요. 2017이 아니라 2021 이상을 찾지 못했다고 나오면 예전 설치 파일이니 오픈채팅으로 알려 주세요.</p></details>
+      <details><summary>설치 파일 없음, 압축이 풀리지 않은 상태</summary><p>압축 파일 안에서 바로 실행하면 나옵니다. 우클릭해서 압축을 전부 푼 다음 풀린 폴더 안에서 실행하세요.</p></details>
+      <details><summary>파일이 다른 프로세스에서 사용되고 있으므로 액세스할 수 없습니다</summary><p>ChatGPT용 Codex를 설치할 때 나오는 오류입니다. 1.5.1부터는 막혀도 알아서 다시 시도하니 버전이 낮으면 업데이트부터 하세요. 그래도 나오면 검은 창을 닫고 1분쯤 뒤에 설치하기를 다시 누릅니다.</p></details>
+      <details><summary>설치하기.bat이 안 열림</summary><p>압축을 푼 폴더에서 files 폴더로 들어가면 bg_chat.rbz가 있습니다. 스케치업 확장 관리자에서 확장 설치를 누르고 그 파일을 고르면 똑같이 설치됩니다.</p></details>
+      <details><summary>설치는 끝났는데 아이콘이 없음</summary><p>확장 메뉴에 배경짓기가 있는지 보세요. 거기에도 없으면 스케치업 창을 전부 닫았다가 다시 켭니다.</p></details>
+      <details><summary>AI 연결 실패</summary><p>스케치업을 껐다가 켠 다음 다시 보내세요. 계속 나오면 채팅창의 설정에서 준비 상태를 열고 빠진 항목이 있는지 확인합니다.</p></details>
+    </div>
   
 </main>
 <script src="get.js"></script>

@@ -4,14 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>배경짓기 | 스케치업 배경을 웹툰용 PSD로</title>
-  <meta name="description" content="배경짓기는 스케치업 3D 배경을 선화와 색, 그림자 레이어로 나눠 웹툰 원고용 PSD로 저장하는 확장 프로그램입니다. 1년 49,000원이며 자동 결제되지 않습니다.">
+  <meta name="description" content="배경짓기는 스케치업 3D 배경을 선화와 색, 그림자 레이어로 나눠 웹툰 원고용 PSD로 저장하는 확장 프로그램입니다.">
   <link rel="icon" href="img/icon/app.svg" type="image/svg+xml">
-  <meta property="og:title" content="배경짓기">
-  <meta property="og:description" content="스케치업 배경을 웹툰용 PSD로 뽑는 확장 프로그램">
-  <meta property="og:image" content="https://kdz0511.github.io/bg-chat/img/og.jpg">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="preload" href="font/Pretendard-site.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="font.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
 </head>
@@ -25,23 +21,22 @@
         <a href="#features">주요 기능</a>
         <a href="#workflow">작업 과정</a>
         <a href="#tools">도구 목록</a>
-        <a href="#price">가격과 사용 환경</a>
+        <a href="#environment">사용 환경</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
-      <a class="button small" href="https://smartstore.naver.com/bgjitgi/products/13981605141" target="_blank" rel="noopener">구매하기</a>
+      <a class="button small" href="#contact">문의하기</a>
     </div>
   </header>
   <main id="main">
-    <section class="wrap hero" aria-labelledby="headline">
+    <section class="hero" aria-labelledby="headline">
       <div class="intro">
         <h1 id="headline">스케치업 배경을<br><span>웹툰용 PSD로</span></h1>
         <p>배경짓기는 스케치업에 설치하는 확장 프로그램입니다.<br>3D 배경을 선화와 색, 그림자로 나눠 저장합니다.</p>
-        <div class="cost"><strong>1년 49,000원</strong><span>자동 결제 없음</span></div>
         <div class="actions">
-          <a class="button" href="https://smartstore.naver.com/bgjitgi/products/13981605141" target="_blank" rel="noopener">네이버 스마트스토어에서 구매하기</a>
-          <a class="button secondary" href="get.html">내려받기</a>
+          <a class="button" href="#layers">PSD 레이어 체험하기</a>
+          <button class="button secondary" id="play" aria-haspopup="dialog">예시 영상 보기</button>
         </div>
-        <p class="compat">윈도우용 스케치업 데스크톱 2017 이상</p>
+        <p class="compat">윈도우 10(1809) 이상과 스케치업 데스크톱 2017 이상 필요</p>
       </div>
       <div class="compare" style="--split: 35%">
         <img class="result" src="img/home-full.webp" alt="노을빛이 비치는 골목길과 계단 위 벚나무가 담긴 완성 컷" width="2000" height="1137" fetchpriority="high">
@@ -53,21 +48,59 @@
       </div>
     </section>
 
-    <section class="feature-block" id="features" aria-label="주요 기능">
-      <div class="wrap">
-        <div class="tabs" role="tablist" aria-label="주요 기능 선택"></div>
-        <div class="demo" id="demo" role="tabpanel">
-          <div class="copy">
-            <h2 id="feature-name"></h2>
-            <p id="feature-info"></p>
-            <div class="choices" role="group" aria-label="예시 선택"></div>
-          </div>
-          <div class="stage" aria-live="polite"></div>
+
+    <div class="jump" id="features"><div class="wrap" role="navigation" aria-label="주요 기능 바로가기"><a href="#layers"><img src="img/icon/shots.svg" alt="PSD 레이어 아이콘" aria-hidden="true" width="25" height="25">PSD 레이어</a><a href="#pens"><img src="img/icon/mark.svg" alt="펜 선 아이콘" aria-hidden="true" width="25" height="25">펜 선</a><a href="#pose"><img src="img/icon/person.svg" alt="사람 모형 아이콘" aria-hidden="true" width="25" height="25">사람 모형</a><a href="#crowd"><img src="img/icon/crowd.svg" alt="군중 세우기 아이콘" aria-hidden="true" width="25" height="25">군중 세우기</a><a href="#lens"><img src="img/icon/lens.svg" alt="어안렌즈 아이콘" aria-hidden="true" width="25" height="25">어안렌즈</a><a href="#wall"><img src="img/icon/smash.svg" alt="구멍과 파편 아이콘" aria-hidden="true" width="25" height="25">구멍과 파편</a></div></div>
+    <section class="wrap unit" id="layers">
+      <div class="section-title">
+        <div><h2>PSD 레이어</h2>
+          <p>선화와 색, 그림자가 레이어로 나뉩니다. 사람 모형도 따로 저장됩니다.<br>목록에서 레이어를 켜고 꺼 보세요.</p></div>
+        <button class="zoom preview"><img loading="lazy" src="img/tool/shots-ui.webp" width="1317" height="857" alt="누각 장면과 레이어를 선택하는 프로그램 창" >장면 뽑기 창 보기</button>
+      </div>
+      <div class="desk">
+        <div class="stack" role="img" aria-label="노을이 진 골목길 레이어 미리보기"><img loading="lazy" src="img/alley-color.webp" width="2000" height="1137" alt="골목길의 바탕색" class="l-color"><img loading="lazy" src="img/alley-mood.webp" width="2000" height="1137" alt="노을이 진 골목의 색감" class="l-mood"><img loading="lazy" src="img/alley-shadow.webp" width="2000" height="1137" alt="건물과 전봇대의 그림자" class="l-shadow"><img loading="lazy" src="img/alley-glow.webp" width="2000" height="1137" alt="골목의 불빛" class="l-glow"><img loading="lazy" src="img/alley-line.webp" width="2000" height="1137" alt="건물과 계단의 윤곽선" class="l-line"><span hidden>표시할 레이어를 선택해 주세요.</span></div>
+        <div class="panel">
+          <div class="panel-head"><strong>골목길</strong><button id="reset">모두 켜기</button></div>
+          <div class="checks" role="group" aria-label="골목길 레이어 표시"><label><input type="checkbox" value="line" checked><img loading="lazy" src="img/alley-line.webp" width="2000" height="1137" alt="건물과 계단의 윤곽선" aria-hidden=true><span>선화</span></label><label><input type="checkbox" value="glow" checked><img loading="lazy" src="img/alley-glow.webp" width="2000" height="1137" alt="골목의 불빛" aria-hidden=true><span>불빛</span></label><label><input type="checkbox" value="shadow" checked><img loading="lazy" src="img/alley-shadow.webp" width="2000" height="1137" alt="건물과 전봇대의 그림자" aria-hidden=true><span>그림자</span></label><label><input type="checkbox" value="mood" checked><img loading="lazy" src="img/alley-mood.webp" width="2000" height="1137" alt="노을이 진 골목의 색감" aria-hidden=true><span>색감</span></label><label><input type="checkbox" value="color" checked><img loading="lazy" src="img/alley-color.webp" width="2000" height="1137" alt="골목길의 바탕색" aria-hidden=true><span>색</span></label></div>
+          <button id="solo">선화만 보기</button>
+          <span class="sr" role="status" id="layer-status"></span>
         </div>
       </div>
+      <div class="extra"><span>누각 예시</span><button class="zoom"><img loading="lazy" src="img/tool/shots.webp" width="1040" height="650" alt="누각을 레이어별로 나눠 뽑은 결과" >레이어별 결과</button><button class="zoom"><img loading="lazy" src="img/pavilion.webp" width="2000" height="1042" alt="노을이 진 절벽 위 누각" >완성 컷</button></div>
     </section>
-
-    <section class="wrap workflow" id="workflow" aria-labelledby="process-title">
+    <section class="tinted" id="pens">
+      <div class="wrap unit pen-grid">
+        <div><h2>펜 선</h2><p>필압과 흔들림을 조절해 선의 느낌을 바꿉니다. 같은 교실을 네 가지 펜으로 뽑았습니다.</p>
+          <div class="samples" role="group" aria-label="교실 선화와 원본 비교"><button aria-pressed="true"><img loading="lazy" src="img/cut/talk-clean.webp" width="2000" height="1333" alt="깔끔한 펜으로 본 교실" aria-hidden=true>깔끔한 펜</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-line.webp" width="2000" height="1333" alt="힘 있는 펜으로 본 교실" aria-hidden=true>힘 있는 펜</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-hand.webp" width="2000" height="1333" alt="손그림으로 본 교실" aria-hidden=true>손그림</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-pencil.webp" width="2000" height="1333" alt="연필으로 본 교실" aria-hidden=true>연필</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-raw.webp" width="1200" height="800" alt="스케치업 교실 원본" aria-hidden=true>스케치업 화면</button><button aria-pressed="false"><img loading="lazy" src="img/cut/talk-full.webp" width="2000" height="1333" alt="색을 넣은 컷으로 본 교실" aria-hidden=true>색을 넣은 컷</button></div>
+        </div>
+        <div aria-live="polite"><button class="zoom"><img loading="lazy" src="img/cut/talk-clean.webp" width="2000" height="1333" alt="깔끔한 펜으로 뽑은 교실 선화" ></button></div>
+      </div>
+    </section>
+    <section class="wrap unit people" id="pose">
+      <div><h2>사람 모형</h2><p>자세는 24가지입니다. 남녀 네 체형과 어린이 모형이 있습니다.</p>
+      <p>손발을 끌어 자세를 바꾸고 얼굴에 캐릭터 이름을 표시할 수 있습니다.</p>
+      <button class="zoom"><img loading="lazy" src="img/cut/talk-full.webp" width="2000" height="1333" alt="교실 안에서 서로 다른 자세를 취한 사람 모형 네 명" ></button></div>
+      <div class="pair"><figure><button class="zoom"><img loading="lazy" src="img/ui/person.webp" width="800" height="1520" alt="체형과 키를 선택하는 프로그램 창" ></button><figcaption>체형 선택</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/ui/pose.webp" width="800" height="1520" alt="자세 24가지가 보이는 프로그램 창" ></button><figcaption>자세 선택</figcaption></figure></div>
+    </section>
+    <section class="wrap unit ruled" id="crowd">
+      <h2>군중 세우기</h2><p>바닥에 영역을 찍으면 그 안을 사람 모형으로 채웁니다. 이 거리에는 46명을 세웠습니다.</p>
+      <div class="crowd-art"><button class="zoom"><img loading="lazy" src="img/cut/street-full.webp" width="2000" height="1417" alt="사람 모형 46명이 서 있는 벽돌 건물 사이의 거리" ></button><button class="zoom"><img loading="lazy" src="img/ui/crowd.webp" width="800" height="1520" alt="군중 세우기에서 인원과 영역을 설정하는 프로그램 창" ></button></div>
+    </section>
+    <section class="tinted" id="lens">
+      <div class="wrap unit lens-grid">
+        <div><h2>어안렌즈</h2><p>같은 자리에서 방 전체를 세로 컷에 담습니다. 컷 비율은 2:3, 9:16, 1:2를 지원합니다.</p>
+          <div class="extra"><button class="zoom"><img loading="lazy" src="img/cut/fish-line.webp" width="1400" height="2100" alt="어안렌즈 2:3 교실 선화" >2:3 선화 보기</button><button class="zoom"><img loading="lazy" src="img/cut/f12-line.webp" width="700" height="1400" alt="어안렌즈 1:2 교실 선화" >1:2 선화 보기</button></div>
+        </div>
+        <div class="pair"><figure><button class="zoom"><img loading="lazy" src="img/cut/normal-full.webp" width="900" height="1350" alt="일반 화각으로 촬영한 교실" ></button><figcaption>일반 화각</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/fish-full.webp" width="1400" height="2100" alt="같은 자리에서 어안렌즈로 찍은 교실 전체" ></button><figcaption>어안렌즈 2:3</figcaption></figure></div>
+      </div>
+    </section>
+    <section class="wrap unit" id="wall">
+      <div class="section-title">
+        <div><h2>구멍과 파편</h2><p>벽에 금을 내거나 구멍을 뚫습니다. 벽을 조각낸 뒤 폭발시켜 파편이 튀는 장면도 만듭니다.</p></div>
+        <button class="zoom preview"><img loading="lazy" src="img/ui/smash.webp" width="800" height="1520" alt="구멍과 파편 도구의 폭발 설정 창" >설정 창 보기</button>
+      </div>
+      <div class="strip"><figure><button class="zoom"><img loading="lazy" src="img/cut/wall.webp" width="900" height="900" alt="구멍을 내기 전의 벽" ></button><figcaption>원래 벽</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/shard.webp" width="900" height="900" alt="벽이 조각나며 금이 간 모습" ></button><figcaption>조각내기</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/hole-raw.webp" width="900" height="900" alt="폭발로 벽에 구멍이 난 스케치업 화면" ></button><figcaption>폭발</figcaption></figure><figure><button class="zoom"><img loading="lazy" src="img/cut/hole-full.webp" width="2000" height="2000" alt="구멍이 난 벽을 통과하는 사람 모형" ></button><figcaption>완성 컷</figcaption></figure></div>
+    </section>
+    <section class="wrap workflow ruled" id="workflow" aria-labelledby="process-title">
       <div class="flow-copy">
         <h2 id="process-title">콘티에서 원고까지</h2>
         <ol class="steps">
@@ -98,7 +131,7 @@
         <p>채팅으로 이 정류장 배경을 만드는 데 2분 39초가 걸렸습니다.</p>
       </div>
     </section>
-    <section class="chat wrap">
+    <section class="chat wrap" id="chat">
       <div>
         <h2>채팅으로 배경 만들기</h2>
         <p>원하는 장면을 말로 설명하면 3D 배경을 만듭니다. 고칠 곳은 그림에 핀을 찍어 알려 주세요. 이 포장마차를 수정하는 데는 32초가 걸렸습니다.</p>
@@ -123,60 +156,41 @@
         </div>
       </div>
     </section>
-    <section class="wrap pricing" id="price">
-      <div>
-        <h2>가격과 사용 환경</h2>
-        <div class="price"><span>1년</span> 49,000원</div>
-        <p>1년 치를 한 번에 결제합니다.<br>기간이 끝나도 자동으로 결제되지 않습니다.</p>
-        <a class="button" href="https://smartstore.naver.com/bgjitgi/products/13981605141" target="_blank" rel="noopener">네이버 스마트스토어에서 구매하기</a>
-      </div>
-      <dl>
-        <div><dt>운영체제</dt><dd>윈도우를 지원합니다. 맥은 지원 여부를 확인하고 있습니다.</dd></div>
-        <div><dt>필요한 프로그램</dt><dd>스케치업 데스크톱 2017 이상이 별도로 필요합니다.</dd></div>
-        <div><dt>사용 대수</dt><dd>키 하나로 컴퓨터 2대까지 쓸 수 있습니다.</dd></div>
-        <div><dt>AI 구독</dt><dd>채팅과 콘티로 장면 잡기에만 Claude나 ChatGPT 유료 구독이 필요합니다. 나머지 도구는 AI 없이 쓸 수 있습니다.</dd></div>
-        <div><dt>인터넷 연결</dt><dd>오프라인에서도 쓸 수 있습니다. 이용권 확인을 위해 14일에 한 번은 인터넷에 연결해 주세요.</dd></div>
-      </dl>
-    </section>
-    <section class="wrap faq" id="faq">
-      <h2>자주 묻는 질문</h2>
-      <div>
-        <details><summary>얼마인가요?</summary><p>1년에 49,000원이고 연간 결제입니다. Claude나 ChatGPT 유료 구독은 여기 안 들어 있고, 사용량은 본인 계정에서 나갑니다. 채팅을 안 쓰고 도구만 쓰면 구독이 없어도 됩니다.</p></details>
-        <details><summary>1년이 지나면 어떻게 되나요?</summary><p>채팅이랑 도구 전부 못 씁니다. 다시 사서 새 키를 넣으면 이어서 쓸 수 있습니다. 그동안 만든 스케치업 파일이랑 뽑아 둔 그림은 그대로 남고, 스케치업에서 여는 것도 문제없습니다.</p></details>
-        <details><summary>스케치업을 못 다뤄도 되나요?</summary><p>만들고 고치는 건 채팅으로 해서 모델링은 몰라도 됩니다. 마우스로 화면 돌리는 정도만 익혀 두세요.</p></details>
-        <details><summary>지원하는 스케치업 버전은요?</summary><p>2017 이상입니다. 제가 직접 확인한 건 2017이랑 2027 두 버전이고 그 사이는 아직 확인을 못 했습니다. 웹이나 아이패드용 스케치업에서는 안 됩니다.</p></details>
-        <details><summary>맥에서도 되나요?</summary><p>인텔, M칩 둘 다 되도록 만들었는데 실제 맥에서 돌려 보지는 못했습니다. 맥에서 쓰실 분은 먼저 <a href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">오픈채팅</a>으로 물어봐 주세요.</p></details>
-        <details><summary>컴퓨터 몇 대까지 쓸 수 있나요?</summary><p>키 하나로 2대까지 됩니다.</p></details>
-        <details><summary>컴퓨터에 문제가 생길 수도 있나요?</summary><p>AI가 쓴 루비 코드를 스케치업이 실행하는 구조라, 컴퓨터에 있는 다른 파일도 바꿀 수 있습니다. 처음 설정할 때 허용할지 물어보니 확인하고 켜 주세요. AI가 작업하는 동안에는 3분마다 복사본을 남기는데, 한 번도 저장하지 않은 모델은 복사본이 안 남습니다. 먼저 저장해 두고 쓰는 걸 권합니다.</p></details>
-        <details><summary>대화 내용은 어디로 가나요?</summary><p>기록은 본인 컴퓨터에 저장됩니다. 요청을 보낼 때 대화와 그림이 Claude나 ChatGPT로 넘어가고, 제작자한테는 안 옵니다. 이용권 확인용으로 키, 컴퓨터 이름, 컴퓨터 구분 번호만 이용권 서버에 저장됩니다.</p></details>
-        <details><summary>참고 사진도 넣을 수 있나요?</summary><p>채팅창에 끌어다 놓고 구도, 색감 중에 뭘 참고할지 고릅니다. 다른 사람 그림이나 실제 상표를 그대로 베끼는 용도로는 쓰지 말아 주세요.</p></details>
-        <details><summary>구버전에서 안 되는 기능은요?</summary><p>컷마다 물체를 따로 숨기는 기능은 2020, 360도 영상은 2022, 스케치업 화면에 비나 눈을 표시하는 건 2023, 장면 순서 정리는 2024부터입니다. 그 외에는 2017에서도 됩니다. 산이나 절벽이 들어간 큰 배경은 면이 20만 개를 넘기도 해서 사양이 낮은 컴퓨터에서는 느립니다.</p></details>
-      </div>
-    </section>
-    <section class="wrap faq" id="help">
-      <div class="faq-title"><h2>설치가 안 될 때</h2><p>화면에 뜬 문구를 찾아서 눌러 보세요.</p></div>
-      <div>
-        <details><summary>스케치업 2017 이상을 찾지 못함</summary><p>스케치업을 한 번 켰다가 끄고 설치하기.bat을 다시 실행하세요. 2017이 아니라 2021 이상을 찾지 못했다고 나오면 예전 설치 파일이니 오픈채팅으로 알려 주세요.</p></details>
-        <details><summary>설치 파일 없음, 압축이 풀리지 않은 상태</summary><p>압축 파일 안에서 바로 실행하면 나옵니다. 우클릭해서 압축을 전부 푼 다음 풀린 폴더 안에서 실행하세요.</p></details>
-        <details><summary>파일이 다른 프로세스에서 사용되고 있으므로 액세스할 수 없습니다</summary><p>ChatGPT용 Codex를 설치할 때 나오는 오류입니다. 1.5.1부터는 막혀도 알아서 다시 시도하니 버전이 낮으면 업데이트부터 하세요. 그래도 나오면 검은 창을 닫고 1분쯤 뒤에 설치하기를 다시 누릅니다.</p></details>
-        <details><summary>설치하기.bat이 안 열림</summary><p>압축을 푼 폴더에서 files 폴더로 들어가면 bg_chat.rbz가 있습니다. 스케치업 확장 관리자에서 확장 설치를 누르고 그 파일을 고르면 똑같이 설치됩니다.</p></details>
-        <details><summary>설치는 끝났는데 아이콘이 없음</summary><p>확장 메뉴에 배경짓기가 있는지 보세요. 거기에도 없으면 스케치업 창을 전부 닫았다가 다시 켭니다.</p></details>
-        <details><summary>AI 연결 실패</summary><p>스케치업을 껐다가 켠 다음 다시 보내세요. 계속 나오면 채팅창의 설정에서 준비 상태를 열고 빠진 항목이 있는지 확인합니다.</p></details>
-      </div>
-    </section>
+    <div class="wrap support">
+      <section id="environment" aria-labelledby="environment-title">
+        <h2 id="environment-title">사용 환경</h2>
+        <dl>
+          <div><dt>운영체제</dt><dd>윈도우 10 버전 1809 이상</dd></div>
+          <div><dt>스케치업</dt><dd>데스크톱 2017 이상이 별도로 필요합니다.</dd></div>
+          <div><dt>버전별 차이</dt><dd>장면마다 물체를 다르게 표시하려면 2020 이상이 필요합니다. 스케치업 화면에서 비와 눈을 보려면 2023 이상이 필요합니다.</dd></div>
+        </dl>
+      </section>
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <div>
+          <details><summary>웹이나 아이패드에서도 쓸 수 있나요?</summary><p>데스크톱용 스케치업에 설치하는 확장 프로그램입니다. 웹용과 아이패드용 스케치업은 지원하지 않습니다.</p></details>
+          <details><summary>맥에서도 쓸 수 있나요?</summary><p>맥은 지원 여부를 확인하고 있습니다.</p></details>
+          <details><summary>AI 유료 구독이 필요한가요?</summary><p>채팅과 콘티로 장면 잡기에만 Claude나 ChatGPT 유료 구독이 필요합니다. 나머지 도구는 AI 없이 쓸 수 있습니다.</p></details>
+        </div>
+      </section>
+    </div>
     <section id="contact">
       <div class="wrap contact-row">
-        <div><h2>설치 문의</h2><p>위에 없는 오류는 화면 사진을 찍어서 오픈채팅으로 보내 주세요.</p></div>
-        <a class="button" href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+        <div><h2>배경짓기 문의</h2><p>기능이나 사용 환경에 대해 궁금한 점은 카카오톡 오픈채팅으로 문의해 주세요.</p></div>
+        <a class="button" href="https://open.kakao.com/o/sfFsvs3i">카카오톡으로 문의하기</a>
       </div>
     </section>
   </main>
   <footer class="wrap">
     <a href="#top" class="brand"><img src="img/icon/app.svg" width="32" height="32" alt="집이 그려진 말풍선">배경짓기</a>
-    <p class="foot-links"><a href="get.html">구매한 사람 내려받기</a><a href="https://open.kakao.com/o/sfFsvs3i" target="_blank" rel="noopener">문의 오픈채팅</a><span>만든 사람 KDZ</span></p>
     <p>AI 연결에 sketchup-mcp2(Alexander Zinin, MIT 라이선스)를 썼고 글꼴은 Pretendard(SIL OFL)입니다. SketchUp은 Trimble, Claude는 Anthropic, ChatGPT는 OpenAI, CLIP STUDIO PAINT는 CELSYS의 상표이고 이 확장은 각 회사와 관련 없습니다.</p>
   </footer>
-  <dialog aria-label="그림 크게 보기">
+  <dialog id="film" aria-label="작업 예시 영상">
+    <form method="dialog"><button class="button small" autofocus>닫기</button></form>
+    <video controls playsinline preload="none" src="video/examples.mp4" aria-label="교실 펜 선, 누각 PSD, 인물 배치와 포장마차 수정 예시"></video>
+    <p>프로그램 창과 결과 그림을 순서대로 엮은 무음 영상입니다.</p>
+  </dialog>
+  <dialog id="lightbox" aria-label="그림 크게 보기">
     <form method="dialog">
       <button type="button" id="scale" class="button small">원본 크기</button>
       <button class="button small" autofocus>닫기</button>
